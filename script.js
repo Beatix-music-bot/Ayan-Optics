@@ -2,7 +2,7 @@ const PHONE = "919064741156";
 const $ = id => document.getElementById(id);
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Lens on / off */
+/* Lens on / off (only on index page) */
 const hero = $("hero");
 const lb = $("lensBtn");
 if (hero && lb) {
@@ -16,12 +16,10 @@ if (hero && lb) {
 
 /* Frame cards: WhatsApp inquiry links and tap-through arrows */
 document.querySelectorAll(".ask").forEach(a => {
-  a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Hi Ayan Optics, do you have " + a.dataset.q + " in stock? I’d like to see the options.");
+  a.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("Hi Ayan Optics, do you have " + a.dataset.q + " in stock? I’d like to know details and pricing.");
 });
 
 const rail = $("rail");
-const prevBtn = $("prev");
-const nextBtn = $("next");
 const go = d => {
   if (!rail || !rail.firstElementChild) return;
   rail.scrollBy({
@@ -29,15 +27,30 @@ const go = d => {
     behavior: reduce() ? "auto" : "smooth"
   });
 };
-if (prevBtn) prevBtn.onclick = () => go(-1);
-if (nextBtn) nextBtn.onclick = () => go(1);
+if ($("prev")) $("prev").onclick = () => go(-1);
+if ($("next")) $("next").onclick = () => go(1);
 
-/* Visit helper */
+/* Category filter buttons on frames.html */
+const filterBtns = document.querySelectorAll(".filter-btn");
+const frameCards = document.querySelectorAll(".frame-card");
+if (filterBtns.length && frameCards.length) {
+  filterBtns.forEach(btn => {
+    btn.onclick = () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.toggle("active", b === btn));
+      frameCards.forEach(card => {
+        const show = f === "all" || card.dataset.category === f;
+        card.style.display = show ? "" : "none";
+      });
+    };
+  });
+}
+
+/* Visit helper (only on index page) */
 const val = n => {
   const c = document.querySelector('input[name="' + n + '"]:checked');
   return c ? c.value : "";
 };
-
 function msg() {
   const w = val("why");
   const t = val("when");
@@ -51,25 +64,20 @@ function msg() {
     n ? "Name: " + n : ""
   ].filter(Boolean).join("\n");
 }
-
 function upd() {
-  const m = msg();
   const pv = $("pv");
   const send = $("send");
-  if (pv) pv.textContent = m || "Your message will appear here once you choose a situation and a time.";
-  if (send) send.disabled = !m;
+  if (!pv || !send) return;
+  const m = msg();
+  pv.textContent = m || "Your message will appear here once you choose a situation and a time.";
+  send.disabled = !m;
 }
-
 document.querySelectorAll('input[name="why"],input[name="when"]').forEach(i => {
   i.onchange = upd;
 });
-
-const bnInput = $("bn");
-if (bnInput) bnInput.oninput = upd;
-
-const sendBtn = $("send");
-if (sendBtn) {
-  sendBtn.onclick = () => {
+if ($("bn")) $("bn").oninput = upd;
+if ($("send")) {
+  $("send").onclick = () => {
     const m = msg();
     if (!m) return;
     const a = document.createElement("a");
@@ -98,11 +106,8 @@ function nowMin() {
     return d.getHours() * 60 + d.getMinutes();
   }
 }
-
 function status() {
-  const m = nowMin();
-  const O = 540;
-  const C = 1320;
+  const m = nowMin(), O = 540, C = 1320;
   let t, s;
   if (m >= O && m < C) {
     s = C - m <= 60 ? "soon" : "open";
@@ -116,7 +121,6 @@ function status() {
     e.dataset.state = s;
   });
 }
-
 status();
 setInterval(status, 60000);
 
@@ -142,12 +146,9 @@ document.querySelectorAll("[data-copy]").forEach(b => {
       } catch (e2) {}
     }
     const f = $("cpy");
-    if (f) {
-      f.textContent = ok ? b.dataset.what + " copied." : "Could not copy automatically. Please copy: " + text;
-      clearTimeout(ct);
-      ct = setTimeout(() => {
-        f.textContent = "";
-      }, 4000);
-    }
+    if (!f) return;
+    f.textContent = ok ? b.dataset.what + " copied." : "Could not copy automatically. Please copy: " + text;
+    clearTimeout(ct);
+    ct = setTimeout(() => { f.textContent = ""; }, 4000);
   };
 });
