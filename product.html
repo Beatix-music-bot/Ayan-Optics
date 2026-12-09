@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d10">
+<title>Frame Details &amp; Order – Ayan Optics, Siliguri</title>
+<meta name="description" content="Inspect frame shades, 360° interactive preview, offers, 3-7 days delivery options, and order via WhatsApp from Ayan Optics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./index.html">Ayan <i>Optics</i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./index.html">Home</a>
+      <a href="./frames.html">All Frames</a>
+      <a href="./index.html#visit">Find Us</a>
+      <button class="cart-pill" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+    </nav>
+    <div class="top-right">
+      <span class="st" data-status data-state="">Checking hours…</span>
+      <button class="cart-pill mobile-cart" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="./frames.html">← Back to All Frames</a>
+    </div>
+
+    <section class="pdp-grid" id="pdpRoot">
+      <div class="pdp-media">
+        <div class="stage-card">
+          <div class="stage-badges">
+            <span class="badge stock" id="pdpStock">In Stock</span>
+            <span class="badge offer" id="pdpOfferBadge">Special Offer</span>
+          </div>
+          <div class="viewer-360" id="viewer360" title="Drag left or right to rotate 360°">
+            <img id="pdpImg" src="./Screenshot%202026-12-09%20201505.png" alt="Selected optical frame">
+          </div>
+          <div class="viewer-controls">
+            <span class="mono" id="angleLabel">360° View · 0° (Drag or slide to spin)</span>
+            <input type="range" id="angleSlider" min="-180" max="180" value="0" aria-label="Rotate frame 360 degrees">
+            <div class="view-btns">
+              <button type="button" class="chip-btn" id="autoSpinBtn">Auto 360° Spin</button>
+              <button type="button" class="chip-btn" id="resetAngleBtn">Reset Angle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-box">
+            <b>3–7 Days Delivery</b>
+            <span>Tracked courier across India, or same-day pickup at Dangipara More.</span>
+          </div>
+          <div class="trust-box">
+            <b>6-Month Warranty</b>
+            <span>Covers hinge defects, plating peel, and free screw/nose-pad service.</span>
+          </div>
+          <div class="trust-box">
+            <b>100% Authentic</b>
+            <span>Direct wholesale &amp; retail pricing with hard protective case + cloth.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-info">
+        <p class="eyebrow" id="pdpCat">Frame Category</p>
+        <h1 class="pdp-title" id="pdpTitle">Loading Frame…</h1>
+        <p class="sub" id="pdpDesc"></p>
+
+        <div class="pdp-price-box">
+          <div class="price-line">
+            <span class="pdp-price" id="pdpTotalPrice">₹0</span>
+            <span class="pdp-mrp" id="pdpMrp">₹0</span>
+            <span class="pdp-save" id="pdpSave">Save ₹0</span>
+          </div>
+          <p class="offer-callout" id="pdpOfferText"></p>
+        </div>
+
+        <div class="option-block">
+          <p class="eyebrow">Choose Frame Shade: <b id="selectedShadeName" class="ink-txt">Classic</b></p>
+          <div class="swatch-row" id="shadeSwatches"></div>
+        </div>
+
+        <div class="option-block">
+          <p class="eyebrow">Select Lens Package</p>
+          <div class="lens-options" id="lensOptions">
+            <label class="opt-card">
+              <input type="radio" name="lensPkg" value="0" data-label="Frame Only (Demo Lenses)" checked>
+              <div>
+                <b>Frame Only (Demo Lenses)</b>
+                <span>Use with your own local optician or wear as fashion frame</span>
+              </div>
+              <span class="mono">+ ₹0</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="lensPkg" value="350" data-label="Anti-Glare Single Vision">
+              <div>
+                <b>Anti-Glare Single Vision</b>
+                <span>Scratch-resistant clear vision lenses cut to your power</span>
+              </div>
+              <span class="mono">+ ₹350</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="lensPkg" value="650" data-label="Blue-Cut Digital Protection">
+              <div>
+                <b>Blue-Cut Digital Protection</b>
+                <span>Filters harsh phone &amp; laptop glare + UV400 protection</span>
+              </div>
+              <span class="mono">+ ₹650</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="lensPkg" value="1100" data-label="Photochromic Day-Night + Blue-Cut">
+              <div>
+                <b>Photochromic Day-Night + Blue-Cut</b>
+                <span>Turns dark sunglasses in sunlight, clear indoors</span>
+              </div>
+              <span class="mono">+ ₹1,100</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="option-block">
+          <p class="eyebrow">Delivery Option (3–7 Days)</p>
+          <div class="delivery-options" id="deliveryOptions">
+            <label class="opt-card">
+              <input type="radio" name="deliveryOpt" value="0" data-label="Store Pickup (Dangipara More, Siliguri) · Same Day" checked>
+              <div>
+                <b>Store Pickup (Dangipara More, Siliguri)</b>
+                <span>Ready same day · Free fit adjustment at store</span>
+              </div>
+              <span class="mono">FREE</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="deliveryOpt" value="60" data-label="Standard Home Delivery (3–7 Business Days)">
+              <div>
+                <b>Standard Home Delivery (3–7 Days)</b>
+                <span>Free on orders ₹999+ (₹60 below ₹999)</span>
+              </div>
+              <span class="mono" id="stdShipFee">₹60</span>
+            </label>
+            <label class="opt-card">
+              <input type="radio" name="deliveryOpt" value="120" data-label="Express Courier Delivery (2–4 Business Days)">
+              <div>
+                <b>Express Courier (2–4 Days)</b>
+                <span>Priority insured parcel with live tracking</span>
+              </div>
+              <span class="mono">+ ₹120</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <label class="eyebrow" for="pdpQty">Quantity</label>
+          <div class="qty-box">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <input id="pdpQty" type="number" min="1" max="20" value="1">
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="pdp-actions">
+          <button type="button" class="btn" id="addToCartBtn">Add to Cart</button>
+          <button type="button" class="btn pri" id="buyNowBtn">Buy Now on WhatsApp ↗</button>
+        </div>
+        <p id="pdpToast" class="toast-msg" role="status"></p>
+
+        <dl class="frame-meta pdp-specs" id="pdpSpecs"></dl>
+      </div>
+    </section>
+
+    <section class="related-sec">
+      <p class="eyebrow">More Styles</p>
+      <h2>You may also <em>like</em></h2>
+      <div class="catalog-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Ayan Optics · Dangipara More, Siliguri, West Bengal – 734005 · <a href="tel:+919064741156">9064741156</a></footer>
+</div>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="./frames.html">All Frames</a>
+  <button type="button" id="mobileBuyBtn">Buy Now</button>
+  <button type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+</nav>
+
+<div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
+  <div class="drawer-head">
+    <h2>Your Order Cart</h2>
+    <button type="button" class="close-btn" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div id="cartSummary" class="cart-summary"></div>
+  <form id="checkoutForm" class="checkout-form">
+    <p class="eyebrow">Customer Details</p>
+    <label for="custName">Full Name *</label>
+    <input id="custName" type="text" required placeholder="Enter your full name">
+    <label for="custPhone">Phone / WhatsApp Number *</label>
+    <input id="custPhone" type="tel" required placeholder="e.g. 98320XXXXX">
+    <label for="custAddress">Delivery Address / Pickup Preference *</label>
+    <input id="custAddress" type="text" required placeholder="Full address with PIN code (or Store Pickup)">
+    <label for="custNote">Order Note (Prescription power, lens tint, landmark)</label>
+    <textarea id="custNote" rows="2" placeholder="Optional: e.g. Right -1.25, Left -1.50 or attach Rx photo in WhatsApp"></textarea>
+    <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order on WhatsApp ↗</button>
+    <p class="small">Placing the order opens WhatsApp with your itemized bill and clears your cart.</p>
+  </form>
+</aside>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
