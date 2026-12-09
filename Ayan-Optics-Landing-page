@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ayan Optics – Spectacles, Frames & Lenses, Siliguri</title>
+<meta name="description" content="Ayan Optics, Dangipara More, Siliguri. Wholesale and retail spectacles, frames and lenses, prescription lens fitting and walk-in repairs. Open daily 9:00 am – 10:00 pm.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Optician","name":"Ayan Optics","description":"Wholesale and retail spectacles, frames and lenses, prescription lens fitting and walk-in repairs and adjustments.","telephone":"+919064741156","address":{"@type":"PostalAddress","streetAddress":"Dangipara More","addressLocality":"Siliguri","addressRegion":"West Bengal","postalCode":"734005","addressCountry":"IN"},"openingHours":"Mo-Su 09:00-22:00"}</script>
+<style>
+:root{--bg:#f2f6f7;--bg2:#fff;--ink:#10222f;--mute:#4a5d69;--line:rgba(16,34,47,.2);--brass:#8f5a22;--onb:#fff;--cy:#0b7a92;--lens:#cfe3ec;--ok:#1d7a45;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c25;--bg2:#162a37;--ink:#e8f1f5;--mute:#9db2bf;--line:rgba(232,241,245,.18);--brass:#e0a460;--onb:#0f1c25;--cy:#6fd3e6;--lens:#1d3646;--ok:#5fd08a;--bad:#ff8a80;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));background:radial-gradient(60rem 30rem at 90% -8%,color-mix(in srgb,var(--cy) 13%,transparent),transparent 60%),radial-gradient(44rem 34rem at -12% 38%,color-mix(in srgb,var(--brass) 11%,transparent),transparent 60%),var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif}
+a{color:inherit}
+button,input,summary{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.mono,.eyebrow{font:500 .74rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:var(--brass);margin:0 0 .8rem}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.02}
+h2{font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.01em}
+h2 em{color:var(--brass)}
+.sub{color:var(--mute);max-width:34rem;margin:.9rem 0 0}
+section{padding:4.2rem 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;padding:1rem 0}
+.brand{font-family:"Instrument Serif",Georgia,serif;font-size:1.6rem;text-decoration:none;line-height:1}
+.brand i{color:var(--brass)}
+.nav{display:none}
+.st{display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--mute)}
+.st::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--mute)}
+.st[data-state="open"]::before{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.st[data-state="soon"]::before{background:var(--brass)}
+.st[data-state="closed"]::before{background:var(--bad)}
+.st[data-state="open"],.st[data-state="soon"]{color:var(--ink)}
+
+/* hero: blurry outside the lenses, sharp inside. Everything is sized in cqw so mask and frame stay matched. */
+.hero{--cx:50;container-type:inline-size;position:relative;aspect-ratio:2/1;max-width:64rem;margin:.6rem auto 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hero:active{cursor:grabbing}
+.hero .txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(3.2rem,15vw,8rem);font-size:17cqw;line-height:.88}
+.hero .soft{filter:blur(.9cqw);opacity:.5}
+.hero .sharp{--r:14.5cqw;-webkit-mask-image:radial-gradient(circle var(--r) at calc(var(--cx)*1% - 17%) 50%,#000 99%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--cx)*1% + 17%) 50%,#000 99%,transparent 100%);mask-image:radial-gradient(circle var(--r) at calc(var(--cx)*1% - 17%) 50%,#000 99%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--cx)*1% + 17%) 50%,#000 99%,transparent 100%);transition:opacity .3s}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.32;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.hero.off .sharp{opacity:0}
+.hero.off svg{opacity:.2}
+.hero.off{cursor:default}
+@supports not (width:1cqw){.hero .soft,.hero svg,.lensrow{display:none}.hero .sharp{-webkit-mask-image:none;mask-image:none}.hero{cursor:default}}
+.lensrow{display:flex;gap:.6rem 1.4rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:.5rem}
+.lensrow input[type=range]{width:min(16rem,60vw);accent-color:var(--brass);min-height:2.75rem}
+.lensbtn{background:none;border:0;border-bottom:1px solid var(--brass);padding:.5rem .2rem;color:var(--mute);cursor:pointer;min-height:2.75rem}
+.lensbtn:hover{color:var(--ink)}
+.intro{display:grid;gap:1.8rem;margin-top:1.4rem}
+.lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;margin:0}
+.lead em{color:var(--brass)}
+.stamp{justify-self:start;transform:rotate(-2deg);border:1.5px solid var(--brass);outline:1px solid var(--brass);outline-offset:4px;color:var(--brass);padding:.7rem 1rem;max-width:17rem}
+.stamp b{display:block;font-weight:500;margin-bottom:.2rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.6rem 1.3rem;border:1.5px solid var(--ink);background:none;text-decoration:none;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--brass);border-color:var(--brass);color:var(--onb)}
+.btn:hover:not(:disabled){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* frames */
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:2rem -1.25rem 0;padding:0 1.25rem .6rem;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.fc{--fc:#9a5b1e;flex:0 0 78%;scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:1rem;display:flex;flex-direction:column;gap:.6rem}
+.fc .n{color:var(--brass)}
+.plate{background:#eef3f5;border:1px solid var(--line);display:grid;place-items:center;padding:.9rem}
+.g{width:9rem;height:auto}
+.fc h3{font-size:1.9rem}
+.fc p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{border:1px solid var(--line);padding:.1rem .55rem;color:var(--ink)}
+.fin{margin:0!important;font-size:.92rem}
+.fin b{color:var(--ink);font-weight:600}
+.sw{display:flex;margin:-.4rem 0 0 -.65rem}
+.sw button{width:2.75rem;height:2.75rem;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.sw button::before{content:"";width:1.5rem;height:1.5rem;border-radius:50%;background:var(--c);border:1px solid var(--line);transition:box-shadow .15s}
+.sw button[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--brass)}
+.ask{margin-top:auto;padding:.6rem 0;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.ask:hover{color:var(--brass);border-color:var(--brass)}
+.rbtn{display:flex;gap:.6rem;margin-top:.8rem}
+.rbtn button{width:3rem;height:3rem;border:1.5px solid var(--line);background:none;font-size:1.3rem;cursor:pointer}
+.rbtn button:hover{border-color:var(--brass);color:var(--brass)}
+.small{color:var(--mute);font-size:.92rem;margin:.8rem 0 0}
+
+/* services + tint */
+.menu{margin:2rem 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.menu li{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem 1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.menu .n{color:var(--brass);padding-top:.4rem}
+.menu h3{font-size:1.7rem}
+.menu p{grid-column:2;margin:0;color:var(--mute)}
+.tint{display:grid;gap:1.4rem;margin-top:2.6rem}
+.tint h3{font-size:2rem;margin-bottom:.8rem}
+.scene{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#8fd0f5,#dcefd0 70%,#a7cf8d)}
+.scene::before{content:"";position:absolute;width:22%;aspect-ratio:1;left:9%;top:10%;border-radius:50%;background:radial-gradient(#fff6c8 30%,#ffd35a 60%,transparent 70%)}
+.phone{position:absolute;right:11%;bottom:13%;width:19%;height:56%;border-radius:.35rem;background:linear-gradient(#cfe9ff,#fff);box-shadow:0 0 26px 7px rgba(110,180,255,.75)}
+.lensp{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--brass);transition:background .3s,box-shadow .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
+.lensp[data-t="blue"]{background:rgba(255,214,120,.14);-webkit-backdrop-filter:sepia(.25) saturate(.95);backdrop-filter:sepia(.25) saturate(.95);box-shadow:inset 0 0 16px rgba(60,120,255,.6)}
+.lensp[data-t="photo"]{background:rgba(90,70,50,.07)}
+.lensp[data-t="photo"][data-sun="1"]{background:rgba(40,30,20,.5);-webkit-backdrop-filter:brightness(.6) contrast(1.1) grayscale(.2);backdrop-filter:brightness(.6) contrast(1.1) grayscale(.2)}
+.opts{border:0;margin:0;padding:0}
+.opts legend{padding:0;margin-bottom:.5rem}
+.times{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.times label{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.4rem .5rem;text-align:center;border-right:1px solid var(--line);cursor:pointer}
+.times label:last-child{border-right:0}
+.times input{position:absolute;opacity:0;width:1px;height:1px}
+.times label:has(input:checked){background:var(--brass);color:var(--onb);font-weight:600}
+.times label:has(input:focus-visible){outline:3px solid var(--cy);outline-offset:-3px}
+#sunBtn{margin-top:.8rem;min-height:2.75rem;border:1.5px solid var(--ink);background:none;padding:.4rem 1.1rem;font-weight:600;cursor:pointer}
+#sunBtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#sunBtn[hidden]{display:none}
+#tintNote{min-height:3rem;color:var(--mute);margin:.8rem 0 0}
+
+/* helper */
+.pick{border:0;margin:1.8rem 0 0;padding:0}
+.pick legend{padding:0;margin-bottom:.4rem}
+.pick>label{position:relative;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.2rem;padding:.55rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pick>label input{position:absolute;opacity:0;width:1px;height:1px}
+.pick>label::after{content:"";flex:none;width:1rem;height:1rem;border:1.5px solid var(--mute);border-radius:50%}
+.pick>label:has(input:checked){color:var(--brass)}
+.pick>label:has(input:checked)::after{border-color:var(--brass);background:radial-gradient(var(--brass) 45%,transparent 50%)}
+.pick>label:has(input:focus-visible){outline:3px solid var(--cy);outline-offset:2px}
+.nm{display:block;margin:1.6rem 0 .3rem}
+#bn{width:100%;min-height:3rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.prev{white-space:pre-line;margin:1.4rem 0 1rem;padding:.9rem 1rem;border-left:3px solid var(--brass);background:var(--bg2);color:var(--mute);min-height:4.5rem}
+.lang{margin:1rem 0 0;color:var(--ink)}
+.lang b{color:var(--brass);font-weight:600}
+.slip{margin-top:1.6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.slip summary{cursor:pointer;min-height:3.2rem;display:flex;align-items:center;justify-content:space-between;font-weight:600;list-style:none}
+.slip summary::-webkit-details-marker{display:none}
+.slip summary::after{content:"+";font-size:1.4rem;color:var(--brass)}
+.slip[open] summary::after{content:"–"}
+.slip dl{display:grid;grid-template-columns:4.2rem 1fr;gap:.7rem 1rem;margin:.3rem 0 1rem}
+.slip dt{color:var(--brass);font-weight:600}
+.slip dd{margin:0;color:var(--mute)}
+
+/* visit */
+.visit{display:grid;gap:2rem;margin-top:1.8rem}
+.addr{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.7rem,5.5vw,2.4rem);line-height:1.12;margin:0 0 1rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.4rem;margin:0 0 1.4rem}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.acts .btn{min-height:3.2rem}
+#cpy{min-height:1.6rem;margin:.8rem 0 0;color:var(--ok);font-weight:600;font-size:.95rem}
+.map{display:block;border:1px solid var(--line);text-decoration:none;background:var(--bg2)}
+.map svg{display:block;width:100%;height:auto}
+.map span{display:block;padding:.8rem 1rem;font-weight:600;border-top:1px solid var(--line)}
+.map small{display:block;padding:0 1rem .8rem;color:var(--mute);font-weight:400}
+.map:hover span{color:var(--brass)}
+.signoff{margin:3.6rem 0 0;padding:0;border-left:3px solid var(--brass);padding-left:1.2rem;max-width:40rem}
+.signoff blockquote{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}
+.signoff figcaption{margin-top:.8rem;color:var(--mute)}
+footer{margin-top:4.5rem;padding:1.8rem 0 2rem;border-top:1px solid var(--line);color:var(--mute);font-size:.93rem}
+
+/* sticky mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:3.6rem;text-decoration:none;font-weight:600;border-right:1px solid var(--line)}
+.bar a:last-child{border-right:0}
+.bar a:nth-child(2){color:var(--brass)}
+
+@media (min-width:820px){
+  body{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .bar{display:none}
+  .nav{display:flex;gap:1.6rem}
+  .nav a{text-decoration:none;font-size:.95rem;color:var(--mute)}
+  .nav a:hover{color:var(--ink)}
+  .top{flex-wrap:nowrap}
+  .intro{grid-template-columns:7fr 4fr;gap:3rem;align-items:start}
+  .stamp{justify-self:end;margin-top:.5rem}
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;margin:2.4rem 0 0;padding:0;gap:2rem 2.4rem}
+  .fc{grid-column:span 2}
+  .fc:nth-child(-n+2){grid-column:span 3}
+  .rbtn{display:none}
+  .menu li{grid-template-columns:4rem 1fr 1.2fr;align-items:baseline}
+  .menu p{grid-column:3}
+  .tint{grid-template-columns:5fr 6fr;gap:3rem;align-items:center}
+  .split{display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:start}
+  .split .pick:first-of-type{margin-top:0}
+  .visit{grid-template-columns:6fr 5fr;gap:4rem;align-items:end}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .sharp,.hero svg,.lensp,.sw button::before{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Ayan <i>Optics</i></a>
+    <nav class="nav" aria-label="Main"><a href="#frames">Frames</a><a href="#services">Lenses</a><a href="#help">Before you visit</a><a href="#visit">Find us</a></nav>
+    <span class="st" data-status data-state="">Checking hours…</span>
+  </header>
+
+  <main>
+    <h1 class="sr">Ayan Optics – Spectacles, Frames and Lenses in Siliguri</h1>
+    <div class="hero" id="hero" role="img" aria-label="See it clearly, shown through a pair of spectacles you can drag across the headline">
+      <p class="txt soft" aria-hidden="true">See it<br>clearly</p>
+      <p class="txt sharp" aria-hidden="true">See it<br>clearly</p>
+      <svg viewBox="0 0 100 50" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#ffe6ad"/><stop offset=".45" style="stop-color:#b8803a"/><stop offset="1" style="stop-color:#5e3a12"/></linearGradient>
+          <linearGradient id="rim2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:#ffe6ad"/><stop offset=".5" style="stop-color:#8a5a22"/><stop offset="1" style="stop-color:#fff1cf"/></linearGradient>
+        </defs>
+        <g id="lg" fill="none" stroke-linecap="round">
+          <circle cx="33" cy="25" r="15" fill="#6fd3e6" fill-opacity=".08" stroke="url(#rim)" stroke-width="1.3"/>
+          <circle cx="67" cy="25" r="15" fill="#6fd3e6" fill-opacity=".08" stroke="url(#rim)" stroke-width="1.3"/>
+          <circle cx="33" cy="25" r="13.6" stroke="url(#rim2)" stroke-width=".55" stroke-opacity=".85"/>
+          <circle cx="67" cy="25" r="13.6" stroke="url(#rim2)" stroke-width=".55" stroke-opacity=".85"/>
+          <path d="M48 23Q50 19.5 52 23" stroke="url(#rim)" stroke-width="1.1"/>
+          <path d="M18.4 21L-60 15M81.6 21L160 15" stroke="url(#rim)" stroke-width="1.1"/>
+          <g stroke="#fff" stroke-opacity=".6" stroke-width=".6"><path d="M23 18Q26 13.5 31 12"/><path d="M57 18Q60 13.5 65 12"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="lensrow">
+      <input id="rng" type="range" min="32" max="68" step="1" value="50" aria-label="Slide the lenses across the headline">
+      <button class="lensbtn" id="lensBtn" type="button" aria-pressed="true">Lens on · tap to take it off</button>
+    </div>
+
+    <div class="intro">
+      <div>
+        <p class="lead">Wholesale and retail <em>spectacles, frames and lenses</em>, with prescription lens fitting and walk-in repairs, under one roof in Siliguri.</p>
+        <div class="cta">
+          <a class="btn pri" href="#help">Plan your visit</a>
+          <a class="btn" href="#frames">See the frames</a>
+        </div>
+      </div>
+      <div class="stamp mono"><b>Same-day minor fixes</b>Walk-ins welcome</div>
+    </div>
+
+    <section id="frames">
+      <p class="eyebrow">01 — Frames</p>
+      <h2>Find the pair that <em>feels like yours</em></h2>
+      <p class="sub">Swipe through what we stock, pick a finish and tap “Ask on WhatsApp”. We will tell you what is on the shelf.</p>
+      <div class="rail" id="rail" role="region" aria-label="Frame styles" tabindex="0">
+        <article class="fc" data-k="everyday" data-q="Everyday Metal & Acetate frames"><span class="n mono">01</span>
+          <div class="plate"><svg class="g" viewBox="0 0 120 46" fill="none" stroke="var(--fc)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="8" y="10" width="40" height="28" rx="6" fill="#6fa8bd" fill-opacity=".16"/><rect x="72" y="10" width="40" height="28" rx="6" fill="#6fa8bd" fill-opacity=".16"/><path d="M48 18Q60 12 72 18M8 16L1 12M112 16L119 12"/></svg></div>
+          <h3>Everyday metal &amp; acetate</h3><p>Light frames you can wear from morning to night.</p>
+          <div class="tags mono"><span>From ₹499</span><span>Wholesale &amp; Retail</span></div>
+          <p class="fin">Finish: <b></b></p><div class="sw" role="group" aria-label="Finish for everyday frames"></div>
+          <a class="ask" href="https://wa.me/919064741156" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article>
+        <article class="fc" data-k="reading" data-q="Reading Glasses"><span class="n mono">02</span>
+          <div class="plate"><svg class="g" viewBox="0 0 120 46" fill="none" stroke="var(--fc)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12H48V24Q48 38 29 38Q10 38 10 24Z" fill="#6fa8bd" fill-opacity=".16"/><path d="M72 12H110V24Q110 38 91 38Q72 38 72 24Z" fill="#6fa8bd" fill-opacity=".16"/><path d="M48 16Q60 11 72 16M10 16L2 12M110 16L118 12"/></svg></div>
+          <h3>Reading glasses</h3><p>Ready-made and custom-power readers for close work.</p>
+          <div class="tags mono"><span>From ₹499</span><span>Wholesale &amp; Retail</span></div>
+          <p class="fin">Finish: <b></b></p><div class="sw" role="group" aria-label="Finish for reading glasses"></div>
+          <a class="ask" href="https://wa.me/919064741156" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article>
+        <article class="fc" data-k="sun" data-q="Sunglasses"><span class="n mono">03</span>
+          <div class="plate"><svg class="g" viewBox="0 0 120 46" fill="none" stroke="var(--fc)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="8" y="10" width="40" height="28" rx="12" fill="#1b1b1b" fill-opacity=".85"/><rect x="72" y="10" width="40" height="28" rx="12" fill="#1b1b1b" fill-opacity=".85"/><path d="M48 16Q60 11 72 16M8 16L1 12M112 16L119 12"/></svg></div>
+          <h3>Sunglasses</h3><p>UV-protective, polarised and prescription sun lenses.</p>
+          <div class="tags mono"><span>From ₹499</span><span>Wholesale &amp; Retail</span></div>
+          <p class="fin">Finish: <b></b></p><div class="sw" role="group" aria-label="Finish for sunglasses"></div>
+          <a class="ask" href="https://wa.me/919064741156" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article>
+        <article class="fc" data-k="kids" data-q="Kids’ Frames"><span class="n mono">04</span>
+          <div class="plate"><svg class="g" viewBox="0 0 120 46" fill="none" stroke="var(--fc)" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="26" r="15" fill="#6fa8bd" fill-opacity=".16"/><circle cx="88" cy="26" r="15" fill="#6fa8bd" fill-opacity=".16"/><path d="M47 22Q60 16 73 22M17 20L9 14M103 20L111 14"/></svg></div>
+          <h3>Kids’ frames</h3><p>Flexible, impact-resistant frames sized for small faces.</p>
+          <div class="tags mono"><span>From ₹499</span><span>Wholesale &amp; Retail</span></div>
+          <p class="fin">Finish: <b></b></p><div class="sw" role="group" aria-label="Finish for kids’ frames"></div>
+          <a class="ask" href="https://wa.me/919064741156" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article>
+        <article class="fc" data-k="blue" data-q="Blue-Cut Screen Frames"><span class="n mono">05</span>
+          <div class="plate"><svg class="g" viewBox="0 0 120 46" fill="none" stroke="var(--fc)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="8" y="10" width="40" height="28" rx="6" fill="#3aa7c4" fill-opacity=".28"/><rect x="72" y="10" width="40" height="28" rx="6" fill="#3aa7c4" fill-opacity=".28"/><path d="M48 18Q60 12 72 18M8 16L1 12M112 16L119 12"/></svg></div>
+          <h3>Blue-cut screen frames</h3><p>Comfortable for long hours on a phone or computer.</p>
+          <div class="tags mono"><span>From ₹499</span><span>Wholesale &amp; Retail</span></div>
+          <p class="fin">Finish: <b></b></p><div class="sw" role="group" aria-label="Finish for blue-cut screen frames"></div>
+          <a class="ask" href="https://wa.me/919064741156" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></article>
+      </div>
+      <div class="rbtn"><button type="button" id="prev" aria-label="Previous frame style">←</button><button type="button" id="next" aria-label="Next frame style">→</button></div>
+      <p class="small">Prices vary by frame and lens. Ask on WhatsApp for today’s price. Finishes are shown as a guide, so stock may differ.</p>
+    </section>
+
+    <section id="services">
+      <p class="eyebrow">02 — Lenses &amp; fixes</p>
+      <h2>Lenses, fitting and <em>quick fixes</em></h2>
+      <ul class="menu">
+        <li><span class="n mono">A</span><h3>Prescription lens fitting</h3><p>Single vision, bifocal, progressive, blue-cut, anti-glare and photochromic lenses, cut and fitted to your frame.</p></li>
+        <li><span class="n mono">B</span><h3>Walk-in repairs</h3><p>Loose screws, worn nose pads, frame alignment and fit adjustments. Just walk in during opening hours.</p></li>
+        <li><span class="n mono">C</span><h3>Wholesale &amp; retail frames</h3><p>Buy a single pair or stock your own shop. Ask us about wholesale.</p></li>
+      </ul>
+      <div class="tint">
+        <div>
+          <h3>Try a lens tint</h3>
+          <fieldset class="opts"><legend class="eyebrow">Lens type</legend>
+            <div class="times">
+              <label><input type="radio" name="tint" value="clear" checked><span>Clear</span></label>
+              <label><input type="radio" name="tint" value="blue"><span>Blue-Cut</span></label>
+              <label><input type="radio" name="tint" value="photo"><span>Photochromic Sun</span></label>
+            </div>
+          </fieldset>
+          <button id="sunBtn" type="button" aria-pressed="false" hidden>Step into the sun</button>
+          <p id="tintNote" aria-live="polite">Clear lenses show the scene exactly as it is.</p>
+          <p class="small">We can fit new lenses into your existing frames. Minor adjustments and screw tightening are free.</p>
+        </div>
+        <div class="scene" aria-hidden="true"><div class="phone"></div><div class="lensp" id="lensp" data-t="clear" data-sun="0"></div></div>
+      </div>
+    </section>
+
+    <section id="help">
+      <div class="split">
+        <div>
+          <p class="eyebrow">03 — Before you visit</p>
+          <h2>Tell us <em>what you need</em></h2>
+          <p class="sub">Pick what fits and a time that suits you. We open WhatsApp with your message ready, and we confirm there.</p>
+          <p class="lang"><b>বাংলা · हिन्दी · English</b><br>Message us in whichever language feels easiest.</p>
+        </div>
+        <div>
+          <fieldset class="pick"><legend class="eyebrow">Your situation</legend>
+            <label><input type="radio" name="why" value="First time wearing glasses"><span>First time wearing glasses</span></label>
+            <label><input type="radio" name="why" value="Old power feels blurry"><span>Old power feels blurry</span></label>
+            <label><input type="radio" name="why" value="Blue-cut for phone/PC"><span>Blue-cut for phone / PC</span></label>
+            <label><input type="radio" name="why" value="Have prescription ready to send"><span>Have prescription ready to send</span></label>
+            <label><input type="radio" name="why" value="Frame/lens repair"><span>Frame / lens repair</span></label>
+          </fieldset>
+          <fieldset class="pick opts"><legend class="eyebrow">Preferred time</legend>
+            <div class="times">
+              <label><input type="radio" name="when" value="Morning"><span>Morning</span></label>
+              <label><input type="radio" name="when" value="Afternoon"><span>Afternoon</span></label>
+              <label><input type="radio" name="when" value="Evening"><span>Evening</span></label>
+            </div>
+          </fieldset>
+          <label class="nm eyebrow" for="bn">Your name (optional)</label>
+          <input id="bn" type="text" autocomplete="name">
+          <p class="prev" id="pv">Your message will appear here once you choose a situation and a time.</p>
+          <button class="btn pri" id="send" type="button" disabled>Send on WhatsApp</button>
+          <p class="small">If you have a prescription, attach a photo of it in the chat.</p>
+          <details class="slip">
+            <summary>How to read your prescription slip</summary>
+            <dl>
+              <dt>SPH</dt><dd>Sphere, the main lens power. A minus (−) number is for seeing far things clearly. A plus (+) number is for seeing near things clearly.</dd>
+              <dt>CYL</dt><dd>Cylinder, the extra power for astigmatism, where things look stretched or smeared. Blank means none.</dd>
+              <dt>AXIS</dt><dd>A number from 0 to 180 giving the angle of the CYL power. It always goes with a CYL number.</dd>
+              <dt>ADD</dt><dd>Extra power for reading, used in bifocal and progressive lenses.</dd>
+              <dt>OD / OS</dt><dd>OD is the right side and OS is the left side.</dd>
+            </dl>
+            <p class="small" style="margin:0 0 1rem">Not sure what yours says? Send a clear photo on WhatsApp and we will go through it with you.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <p class="eyebrow">04 — Find us</p>
+      <h2>Dangipara More, <em>Siliguri</em></h2>
+      <div class="visit">
+        <div>
+          <p class="addr">Dangipara More, Siliguri, West Bengal – 734005</p>
+          <dl class="kv">
+            <dt>Open</dt><dd>Daily, 9:00 am – 10:00 pm</dd>
+            <dt>Now</dt><dd><span class="st" data-status data-state="">Checking hours…</span></dd>
+            <dt>Call</dt><dd><a href="tel:+919064741156">9064741156</a></dd>
+          </dl>
+          <div class="acts">
+            <a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=Ayan+Optics+Dangipara+More+Siliguri+734005" target="_blank" rel="noopener">Directions</a>
+            <a class="btn" href="tel:+919064741156">Call</a>
+            <button class="btn" type="button" data-copy="Dangipara More, Siliguri, West Bengal – 734005" data-what="Address">Copy address</button>
+            <button class="btn" type="button" data-copy="9064741156" data-what="Phone number">Copy phone</button>
+          </div>
+          <p id="cpy" role="status"></p>
+        </div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ayan+Optics+Dangipara+More+Siliguri+734005" target="_blank" rel="noopener" aria-label="Open Ayan Optics at Dangipara More in Google Maps">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Sketch map: Ayan Optics at the Dangipara More junction on BM Sarani">
+            <rect width="320" height="190" fill="var(--lens)"/>
+            <g fill="none" stroke="var(--bg)" stroke-linecap="round"><path d="M-10 150L330 50" stroke-width="16"/><path d="M150-10L190 200" stroke-width="11"/><path d="M-10 60L120 100" stroke-width="6"/><path d="M240 200L330 120" stroke-width="6"/></g>
+            <g fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="9" letter-spacing="1.2">
+              <text x="28" y="130" transform="rotate(-16.4 28 130)" fill-opacity=".75">BM SARANI</text>
+            </g>
+            <path d="M170 97C158 80 150 72 150 62a20 20 0 0 1 40 0C190 72 182 80 170 97Z" fill="var(--brass)"/>
+            <circle cx="170" cy="62" r="7" fill="var(--bg)"/>
+            <g font-family="Public Sans,system-ui,sans-serif" fill="var(--ink)" style="paint-order:stroke" stroke="var(--lens)" stroke-width="3">
+              <text x="196" y="58" font-size="11" font-weight="600">Ayan Optics</text>
+              <text x="196" y="71" font-size="8.5" fill="var(--mute)" font-weight="400">Look for our signboard</text>
+              <text x="176" y="124" font-size="9" font-weight="600" letter-spacing=".6">DANGIPARA MORE</text>
+            </g>
+            <g transform="translate(288 30)"><circle r="15" fill="var(--bg)" fill-opacity=".7" stroke="var(--ink)" stroke-opacity=".4"/><path d="M0-11L4.5 5L0 2L-4.5 5Z" fill="var(--brass)"/><text y="-17" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--ink)">N</text></g>
+          </svg>
+          <span>Open in Google Maps →</span>
+          <small>A simple sketch, not to scale. Tap for live directions.</small>
+        </a>
+      </div>
+      <figure class="signoff">
+        <blockquote>Come in, try on a few pairs and take your time. A new pair, new lenses or just a loose screw, we are happy to help.</blockquote>
+        <figcaption>— The team at Ayan Optics, Dangipara More</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>© 2026 Ayan Optics · Dangipara More, Siliguri, West Bengal – 734005 · <a href="tel:+919064741156">9064741156</a></footer>
+</div>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+919064741156">Call</a>
+  <a href="https://wa.me/919064741156" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Ayan+Optics+Dangipara+More+Siliguri+734005" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<script>
+const PHONE="919064741156",$=id=>document.getElementById(id);
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+
+/* Hero: draggable lenses + lens on/off */
+const hero=$("hero"),lg=$("lg"),rng=$("rng"),lb=$("lensBtn");
+let drag=false;
+function setCx(v){const c=Math.max(32,Math.min(68,v));hero.style.setProperty("--cx",c);lg.setAttribute("transform","translate("+(c-50)+" 0)");rng.value=c}
+const move=e=>{const r=hero.getBoundingClientRect();setCx((e.clientX-r.left)/r.width*100)};
+hero.addEventListener("pointerdown",e=>{if(hero.classList.contains("off"))return;drag=true;try{hero.setPointerCapture(e.pointerId)}catch(x){}move(e)});
+hero.addEventListener("pointermove",e=>{if(drag)move(e)});
+["pointerup","pointercancel"].forEach(t=>hero.addEventListener(t,()=>drag=false));
+rng.oninput=()=>setCx(+rng.value);
+lb.onclick=()=>{const on=lb.getAttribute("aria-pressed")!=="true";lb.setAttribute("aria-pressed",String(on));hero.classList.toggle("off",!on);rng.disabled=!on;lb.textContent=on?"Lens on · tap to take it off":"Lens off · tap to put it back on"};
+
+/* Frame finishes: swatches update the drawing and the WhatsApp message */
+const FIN={
+  everyday:[["Tortoise","#9a5b1e"],["Gunmetal","#4b5560"],["Black","#1b1b1b"],["Crystal","#8fb3c4"]],
+  reading:[["Black","#1b1b1b"],["Tortoise","#9a5b1e"],["Burgundy","#6e2a3a"],["Silver","#9aa5ad"]],
+  sun:[["Black","#1b1b1b"],["Tortoise","#9a5b1e"],["Gold","#b8903a"],["Gunmetal","#4b5560"]],
+  kids:[["Blue","#2f6fd0"],["Pink","#d86a96"],["Green","#2f9d6f"],["Orange","#e08a2c"]],
+  blue:[["Black","#1b1b1b"],["Crystal","#8fb3c4"],["Navy","#1f3a66"],["Tortoise","#9a5b1e"]]
+};
+document.querySelectorAll(".fc").forEach(card=>{
+  const list=FIN[card.dataset.k],box=card.querySelector(".sw"),label=card.querySelector(".fin b"),ask=card.querySelector(".ask");
+  const pick=(i,btns)=>{const[n,c]=list[i];card.style.setProperty("--fc",c);label.textContent=n;btns.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+    ask.href=wa("Hi Ayan Optics, do you have "+card.dataset.q+" in "+n+" finish in stock? I’d like to see the options.")};
+  const btns=list.map(([n,c],i)=>{const b=document.createElement("button");b.type="button";b.style.setProperty("--c",c);b.setAttribute("aria-label",n);b.setAttribute("aria-pressed","false");b.onclick=()=>pick(i,btns);box.appendChild(b);return b});
+  pick(0,btns);
+});
+const rail=$("rail"),go=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+16),behavior:reduce()?"auto":"smooth"});
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+
+/* Lens tint preview */
+const lp=$("lensp"),sunBtn=$("sunBtn");
+function tint(){
+  const t=document.querySelector('input[name="tint"]:checked').value,sun=sunBtn.getAttribute("aria-pressed")==="true";
+  lp.dataset.t=t;lp.dataset.sun=(t==="photo"&&sun)?"1":"0";sunBtn.hidden=t!=="photo";
+  $("tintNote").textContent=t==="clear"?"Clear lenses show the scene exactly as it is."
+    :t==="blue"?"Blue-cut lenses filter part of the blue light from screens. You may notice a faint tint and a blue sheen."
+    :sun?"Photochromic lenses darken in sunlight, so you do not need a separate pair of sunglasses."
+        :"Photochromic lenses stay mostly clear indoors. Tap the button to step into the sun.";
+}
+document.querySelectorAll('input[name="tint"]').forEach(i=>i.onchange=tint);
+sunBtn.onclick=()=>{const on=sunBtn.getAttribute("aria-pressed")!=="true";sunBtn.setAttribute("aria-pressed",String(on));sunBtn.textContent=on?"Step back indoors":"Step into the sun";tint()};
+
+/* Visit helper */
+const val=n=>{const c=document.querySelector('input[name="'+n+'"]:checked');return c?c.value:""};
+function msg(){const w=val("why"),t=val("when"),n=$("bn").value.trim();if(!w||!t)return"";return["Hi Ayan Optics, I’d like to visit.","Situation: "+w,"Preferred time: "+t,n?"Name: "+n:""].filter(Boolean).join("\n")}
+function upd(){const m=msg();$("pv").textContent=m||"Your message will appear here once you choose a situation and a time.";$("send").disabled=!m}
+document.querySelectorAll('input[name="why"],input[name="when"]').forEach(i=>i.onchange=upd);$("bn").oninput=upd;
+$("send").onclick=()=>{const m=msg();if(!m)return;const a=document.createElement("a");a.href=wa(m);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+
+/* Open / closed status, in shop time (India) */
+function nowMin(){try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g("hour")*60+g("minute")}catch(e){const d=new Date();return d.getHours()*60+d.getMinutes()}}
+function status(){const m=nowMin(),O=540,C=1320;let t,s;
+  if(m>=O&&m<C){s=C-m<=60?"soon":"open";t=(s==="soon"?"Closing soon":"Open now")+" · closes at 10:00 pm"}
+  else{s="closed";t=m<O?"Closed · opens today at 9:00 am":"Closed · opens tomorrow at 9:00 am"}
+  document.querySelectorAll("[data-status]").forEach(e=>{e.textContent=t;e.dataset.state=s})}
+status();setInterval(status,60000);
+
+/* Copy address / phone */
+let ct;
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{
+  const text=b.dataset.copy;let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){try{const t=document.createElement("textarea");t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e2){}}
+  const f=$("cpy");f.textContent=ok?b.dataset.what+" copied.":"Could not copy automatically. Please copy: "+text;
+  clearTimeout(ct);ct=setTimeout(()=>f.textContent="",4000)});
+</script>
+</body>
+</html>
