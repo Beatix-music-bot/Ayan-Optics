@@ -281,19 +281,44 @@ function renderCart() {
 
 function openCartDrawer() {
   renderCart();
-  if ($("cartBackdrop")) $("cartBackdrop").hidden = false;
-  if ($("cartDrawer")) $("cartDrawer").hidden = false;
-}
-function closeCartDrawer() {
-  if ($("cartBackdrop")) $("cartBackdrop").hidden = true;
-  if ($("cartDrawer")) $("cartDrawer").hidden = true;
+  const backdrop = $("cartBackdrop");
+  const drawer = $("cartDrawer");
+  if (backdrop) {
+    backdrop.hidden = false;
+    backdrop.style.display = "block";
+  }
+  if (drawer) {
+    drawer.hidden = false;
+    drawer.style.display = "flex";
+  }
 }
 
-document.querySelectorAll("[data-open-cart]").forEach(btn => {
-  btn.onclick = openCartDrawer;
+function closeCartDrawer() {
+  const backdrop = $("cartBackdrop");
+  const drawer = $("cartDrawer");
+  if (backdrop) {
+    backdrop.hidden = true;
+    backdrop.style.display = "none";
+  }
+  if (drawer) {
+    drawer.hidden = true;
+    drawer.style.display = "none";
+  }
+}
+
+closeCartDrawer();
+
+document.addEventListener("click", e => {
+  const target = e.target;
+  if (!target) return;
+  if (target.closest("[data-open-cart]")) {
+    e.preventDefault();
+    openCartDrawer();
+  } else if (target.closest("#closeCart") || target.id === "cartBackdrop") {
+    e.preventDefault();
+    closeCartDrawer();
+  }
 });
-if ($("closeCart")) $("closeCart").onclick = closeCartDrawer;
-if ($("cartBackdrop")) $("cartBackdrop").onclick = closeCartDrawer;
 
 if ($("custDelivery") && $("custAddress")) {
   const syncAddrState = () => {
