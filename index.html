@@ -60,7 +60,7 @@
     <section id="frames">
       <p class="eyebrow">Frames Collection</p>
       <h2>Find the pair that <em>feels like yours</em></h2>
-      <p class="sub">Tap any frame style to open the full catalog, inspect shades and 360° views, and order online via WhatsApp.</p>
+      <p class="sub">Tap any frame style to open the frames catalog, inspect shades and 360° views, and order on WhatsApp.</p>
       <div class="rail" id="rail" role="region" aria-label="Frame styles" tabindex="0">
         <a class="fc fc-link" href="./frames.html?cat=everyday-metal-acetate">
           <img class="frame-thumb" src="./Screenshot%202026-12-09%20201505.png" alt="Everyday metal & acetate frame at Ayan Optics" loading="lazy">
@@ -106,16 +106,16 @@
         </a>
       </div>
       <div class="rbtn"><button type="button" id="prev" aria-label="Previous frame style">←</button><button type="button" id="next" aria-label="Next frame style">→</button></div>
-      <div class="cta"><a class="btn pri" href="./frames.html">Open Full Frames Store →</a></div>
+      <div class="cta"><a class="btn pri" href="./frames.html">Open Full Frames Page →</a></div>
     </section>
 
     <section id="services">
       <p class="eyebrow">Services</p>
       <h2>Custom lenses and <em>quick fixes</em></h2>
       <ul class="menu">
-        <li><span class="n mono">•</span><h3>Custom lens fitting</h3><p>Single vision, bifocal, progressive, blue-light and anti-glare lenses precision-cut to your existing prescription and frame.</p></li>
-        <li><span class="n mono">•</span><h3>Wholesale &amp; bulk supply</h3><p>Competitive wholesale rates on optical frames, sunglasses, cases, and cleaning kits for clinics and retailers across North Bengal.</p></li>
-        <li><span class="n mono">•</span><h3>Walk-in repairs &amp; adjustments</h3><p>Loose screws, worn nose pads, temple alignment and deep ultrasonic cleaning. Just walk in during opening hours.</p></li>
+        <li><span class="n mono">•</span><h3>Custom lens fitting</h3><p>Single vision, bifocal, progressive, blue-light and anti-glare lenses cut to your prescription and frame.</p></li>
+        <li><span class="n mono">•</span><h3>Wholesale &amp; bulk supply</h3><p>Wholesale and retail rates on frames, sunglasses, cases and accessories across Siliguri.</p></li>
+        <li><span class="n mono">•</span><h3>Walk-in repairs</h3><p>Loose screws, worn nose pads, frame alignment and fit adjustments. Just walk in during opening hours.</p></li>
       </ul>
     </section>
 
@@ -124,15 +124,15 @@
         <div>
           <p class="eyebrow">Before You Visit</p>
           <h2>Tell us <em>what you need</em> for your glasses</h2>
-          <p class="sub">Pick what fits and a time that suits you. We open WhatsApp with your message ready, and confirm right away.</p>
+          <p class="sub">Pick what fits and a time that suits you. We open WhatsApp with your message ready, and confirm there.</p>
         </div>
         <div>
           <fieldset class="pick"><legend class="eyebrow">Your requirement</legend>
-            <label><input type="radio" name="why" value="Looking for a new frame"><span>Looking for a new frame</span></label>
-            <label><input type="radio" name="why" value="Have prescription ready for new lenses"><span>Have prescription ready for new lenses</span></label>
-            <label><input type="radio" name="why" value="Blue-cut glasses for phone / PC"><span>Blue-cut glasses for phone / PC</span></label>
-            <label><input type="radio" name="why" value="Sunglasses / polarised lenses"><span>Sunglasses / polarised lenses</span></label>
-            <label><input type="radio" name="why" value="Frame / lens repair"><span>Frame / lens repair</span></label>
+            <label><input type="radio" name="why" value="First time choosing glasses"><span>First time choosing glasses</span></label>
+            <label><input type="radio" name="why" value="Old power feels blurry"><span>Old power feels blurry</span></label>
+            <label><input type="radio" name="why" value="Blue-cut for phone/PC"><span>Blue-cut for phone / PC</span></label>
+            <label><input type="radio" name="why" value="Have prescription ready to send"><span>Have prescription ready to send</span></label>
+            <label><input type="radio" name="why" value="Frame/lens repair"><span>Frame / lens repair</span></label>
           </fieldset>
           <fieldset class="pick"><legend class="eyebrow">Preferred time</legend>
             <div class="times">
@@ -142,10 +142,10 @@
             </div>
           </fieldset>
           <label class="nm eyebrow" for="bn">Your name (optional)</label>
-          <input id="bn" type="text" autocomplete="name" placeholder="e.g. Rohan Das">
+          <input id="bn" type="text" autocomplete="name">
           <p class="prev" id="pv">Your message will appear here once you choose a requirement and a time.</p>
           <button class="btn pri" id="send" type="button" disabled>Send on WhatsApp</button>
-          <p class="small">If you already have a doctor's prescription, attach a photo of it in the WhatsApp chat.</p>
+          <p class="small">If you have a prescription, attach a photo of it in the chat.</p>
         </div>
       </div>
     </section>
@@ -200,17 +200,22 @@
   <div id="cartItems" class="cart-items"></div>
   <div id="cartSummary" class="cart-summary"></div>
   <form id="checkoutForm" class="checkout-form">
-    <p class="eyebrow">Customer Details</p>
+    <p class="eyebrow">Confirm Order Details</p>
     <label for="custName">Full Name *</label>
     <input id="custName" type="text" required placeholder="Enter your full name">
-    <label for="custPhone">Phone / WhatsApp Number *</label>
-    <input id="custPhone" type="tel" required placeholder="e.g. 98320XXXXX">
-    <label for="custAddress">Delivery Address / Pickup Preference *</label>
-    <input id="custAddress" type="text" required placeholder="Full address with PIN code (or Store Pickup)">
-    <label for="custNote">Order Note (Prescription power, lens tint, landmark)</label>
-    <textarea id="custNote" rows="2" placeholder="Optional: e.g. Right -1.25, Left -1.50 or attach Rx photo in WhatsApp"></textarea>
-    <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order on WhatsApp ↗</button>
-    <p class="small">Placing the order opens WhatsApp with your itemized bill and clears your cart.</p>
+    <label for="custPhone">Mobile / WhatsApp Number *</label>
+    <input id="custPhone" type="tel" required placeholder="e.g. 9064741156">
+    <label for="custDelivery">Delivery / Pickup Method *</label>
+    <select id="custDelivery">
+      <option value="Store pickup (Dangipara More, Siliguri, West Bengal – 734005)">Store pickup (Dangipara More, Siliguri, West Bengal – 734005)</option>
+      <option value="Home Delivery (3–7 days across India)">Home Delivery (3–7 days across India)</option>
+    </select>
+    <label for="custAddress">Delivery Address (if home delivery)</label>
+    <input id="custAddress" type="text" placeholder="Full address with PIN code">
+    <label for="custNote">Note</label>
+    <textarea id="custNote" rows="2" placeholder="e.g. deliver asap or prescription power"></textarea>
+    <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order by WhatsApp ↗</button>
+    <p class="small">Opens WhatsApp with your ready-to-send order message and clears your cart.</p>
   </form>
 </aside>
 
