@@ -1,4 +1,3 @@
-
 const PHONE = "919064741156";
 const CART_KEY = "ayan_optics_cart_v1";
 const $ = id => document.getElementById(id);
@@ -193,20 +192,14 @@ function clearCart() {
 
 function addItemToCart(item) {
   const cart = loadCart();
-
-  const key = [
-    item.id,
-    item.shade,
-    item.lensLabel,
-    item.deliveryLabel
-  ].join("|");
-
+  const qty = Math.max(1, Math.min(999, Number(item.qty) || 1));
+  const key = [item.id, item.shade, item.lensLabel, item.deliveryLabel].join("|");
   const existing = cart.find(x => x.key === key);
 
   if (existing) {
-    existing.qty += item.qty;
+    existing.qty = Math.min(999, (Number(existing.qty) || 0) + qty);
   } else {
-    cart.push({ ...item, key });
+    cart.push({ ...item, qty, key });
   }
 
   saveCart(cart);
@@ -214,32 +207,21 @@ function addItemToCart(item) {
 
 /* Cart calculations */
 function calcCartTotals(cart) {
-  let subtotal = 0;
-  let deliveryTotal = 0;
+  const subtotal = cart.reduce((sum, item) =>
+    sum + ((Number(item.framePrice) || 0) + (Number(item.lensPrice) || 0)) *
+    Math.max(1, Number(item.qty) || 1), 0);
 
-  cart.forEach(item => {
-    const quantity = Math.max(1, Number(item.qty) || 1);
+  const deliveryFee = cart.reduce((max, item) =>
+    Math.max(max, Number(item.deliveryFee) || 0), 0);
 
-    subtotal +=
-      ((Number(item.framePrice) || 0) +
-      (Number(item.lensPrice) || 0)) * quantity;
-
-    deliveryTotal +=
-      (Number(item.deliveryFee) || 0) * quantity;
-  });
-
-  if (subtotal >= 999) {
-    deliveryTotal = 0;
-  }
-
+  const deliveryTotal = subtotal >= 999 ? 0 : deliveryFee;
   const discount = subtotal >= 1499 ? 200 : 0;
-  const grandTotal = Math.max(0, subtotal + deliveryTotal - discount);
 
   return {
     subtotal,
     deliveryTotal,
     discount,
-    grandTotal
+    grandTotal: Math.max(0, subtotal + deliveryTotal - discount)
   };
 }
 
@@ -359,47 +341,78 @@ if ($("checkoutForm")) {
 
     const name = $("custName")?.value.trim() || "";
     const phone = $("custPhone")?.value.trim() || "";
-    const address = $("custAddress")?.value.trim() || "";
+    const addressInput = $("custAddress")?.value.trim() || "";
     const note = $("custNote")?.value.trim() || "";
 
-    if (!name || !phone || !address) {
-      alert("Please enter your name, contact number and address.");
+    if (!name || !phone || !addressInput) {
+      alert("Please enter your name, contact number and address/pickup preference.");
       return;
     }
 
-    if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) {
-      alert("Please enter a valid contact number.");
+    const digits = phone.replace(/\D/g, "");
+
+    if (digits.length < 10 || digits.length > 15) {
+      alert("Please enter a valid phone number.");
       return;
     }
 
+    const pickup = /store\s*pickup|pickup|pick-up|collect\s*at\s*store/i.test(addressInput);
+    const pickupAddress = "Dangipara More, Siliguri, West Bengal – 734005";
     const totals = calcCartTotals(cart);
 
-    const itemLines = cart.map(item =>
-      "*" + item.name + "* (Qty: " + item.qty + ")\n" +
-      "Shade: " + item.shade + "\n" +
-      "Lens: " + item.lensLabel + "\n" +
-      "Delivery: " + item.deliveryLabel + "\n" +
-      "Item Total: " + formatINR(
-        ((Number(item.framePrice) || 0) +
-        (Number(item.lensPrice) || 0)) *
-        (Number(item.qty) || 1)
-      )
+    const dateParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+
+    const mm = dateParts.find(x => x.type === "month").value;
+    const dd = dateParts.find(x => x.type === "day").value;
+    const suffix = Math.random().toString(36).slice(2, 5).toUpperCase();
+    const orderRef = "AO-" + mm + dd + "-" + suffix;
+
+    const frameTotal = cart.reduce(
+      (sum, item) => sum + (Number(item.framePrice) || 0) * item.qty,
+      0
     );
 
+    const lensTotal = cart.reduce(
+      (sum, item) => sum + (Number(item.lensPrice) || 0) * item.qty,
+      0
+    );
+
+    const items = cart.map((item, i) => {
+      const qty = Math.max(1, Number(item.qty) || 1);
+      const lineTotal =
+        ((Number(item.framePrice) || 0) +
+        (Number(item.lensPrice) || 0)) * qty;
+
+      return (
+        (i + 1) + ". " + item.name + " × " + qty + " = " + formatINR(lineTotal) +
+        "\n   Shade: " + item.shade +
+        "\n   Lens: " + item.lensLabel +
+        "\n   Unit frame: " + formatINR(item.framePrice) +
+        "\n   Unit lens: " + formatINR(item.lensPrice)
+      );
+    }).join("\n\n");
+
     const lines = [
-      "*NEW ORDER — AYAN OPTICS*",
-      "--------------------------------",
-      itemLines.join("\n\n"),
-      "--------------------------------",
+      "Order Ref: " + orderRef,
+      "*New order – Ayan Optics*",
+      "",
+      items,
+      "",
+      "Frames total: " + formatINR(frameTotal),
+      "Lenses total: " + formatINR(lensTotal),
       "Subtotal: " + formatINR(totals.subtotal),
       "Delivery: " + (totals.deliveryTotal === 0 ? "FREE" : formatINR(totals.deliveryTotal)),
-      totals.discount > 0 ? "Offer Discount: -" + formatINR(totals.discount) : "",
+      totals.discount ? "Discount: -" + formatINR(totals.discount) : "",
       "*Grand Total: " + formatINR(totals.grandTotal) + "*",
-      "--------------------------------",
-      "*Customer:* " + name,
-      "*Contact:* " + phone,
-      "*Address / Pickup:* " + address,
-      note ? "*Note:* " + note : ""
+      "",
+      pickup ? "Store pickup (" + pickupAddress + ")" : "Delivery address: " + addressInput,
+      "Name: " + name,
+      "Mobile: " + phone,
+      note ? "Note: " + note : ""
     ].filter(Boolean).join("\n");
 
     const waUrl =
@@ -412,9 +425,8 @@ if ($("checkoutForm")) {
       return;
     }
 
-    clearCart();
-    $("checkoutForm").reset();
-    closeCartDrawer();
+    // Cart is retained until the customer actually sends the WhatsApp order.
+    alert("WhatsApp opened with your order. Please send the message there to confirm.");
   };
 }
 
@@ -584,7 +596,7 @@ if ($("pdpRoot")) {
     const deliveryInput = document.querySelector('input[name="deliveryOpt"]:checked');
 
     const qtyInput = $("pdpQty");
-    const qty = Math.max(1, Math.min(20, Number(qtyInput.value) || 1));
+    const qty = Math.max(1, Math.min(999, Number(qtyInput.value) || 1));
 
     qtyInput.value = String(qty);
 
@@ -595,7 +607,7 @@ if ($("pdpRoot")) {
     const deliveryLabel = deliveryInput ? deliveryInput.dataset.label : "Store Pickup";
 
     const subtotal = (product.price + lensPrice) * qty;
-    const deliveryFee = subtotal >= 999 ? 0 : rawDelivery * qty;
+    const deliveryFee = subtotal >= 999 ? 0 : rawDelivery;
     const discount = subtotal >= 1499 ? 200 : 0;
     const total = Math.max(0, subtotal + deliveryFee - discount);
 
@@ -637,7 +649,7 @@ if ($("pdpRoot")) {
   if ($("qtyPlus")) {
     $("qtyPlus").onclick = () => {
       $("pdpQty").value =
-        String(Math.min(20, Number($("pdpQty").value) + 1));
+        String(Math.min(999, Number($("pdpQty").value) + 1));
 
       getSelectedConfig();
     };
