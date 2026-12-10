@@ -4,7 +4,6 @@ const $ = id => document.getElementById(id);
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatINR = n => "₹" + Number(n || 0).toLocaleString("en-IN");
 
-/* Complete product catalog using uploaded frame photos */
 const PRODUCTS = [
   {
     id: "everyday-metal-acetate",
@@ -15,7 +14,7 @@ const PRODUCTS = [
     price: 799,
     mrp: 1199,
     inStock: true,
-    offer: "Buy with Blue-Cut lenses & save extra ₹150 at checkout",
+    offer: "Buy with Blue-Cut lenses & save extra ₹200 on orders ₹1,499+",
     desc: "Lightweight double-bridge metal and acetate frame engineered for balanced all-day comfort from morning commute to late evening.",
     material: "Metal & Acetate",
     rim: "Full-Rim",
@@ -173,7 +172,7 @@ const go = d => {
 if ($("prev")) $("prev").onclick = () => go(-1);
 if ($("next")) $("next").onclick = () => go(1);
 
-/* Cart state & helpers */
+/* Cart helpers */
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
@@ -198,12 +197,12 @@ function clearCart() {
 
 function addItemToCart(item) {
   const cart = loadCart();
-  const key = `${item.id}|${item.shade}|${item.lensLabel}|${item.deliveryLabel}`;
+  const key = item.id + "|" + item.shade + "|" + item.lensLabel + "|" + item.deliveryLabel;
   const existing = cart.find(x => x.key === key);
   if (existing) {
     existing.qty += item.qty;
   } else {
-    cart.push({ ...item, key });
+    cart.push(Object.assign({}, item, { key: key }));
   }
   saveCart(cart);
 }
@@ -212,11 +211,9 @@ function calcCartTotals(cart) {
   let subtotal = 0;
   let deliveryTotal = 0;
   cart.forEach(item => {
-    const unitTotal = item.framePrice + item.lensPrice;
-    subtotal += unitTotal * item.qty;
+    subtotal += (item.framePrice + item.lensPrice) * item.qty;
     deliveryTotal += item.deliveryFee;
   });
-  // Free standard delivery if subtotal >= 999
   if (subtotal >= 999) {
     deliveryTotal = cart.reduce((acc, item) => acc + (item.deliveryFee === 60 ? 0 : item.deliveryFee), 0);
   }
@@ -238,7 +235,7 @@ function renderCart() {
   if (!itemsBox || !sumBox || !formBox) return;
 
   if (!cart.length) {
-    itemsBox.innerHTML = `<p class="sub">Your cart is empty. Browse our frames and pick your favorite shade and lens package.</p><a class="btn pri" href="./frames.html">Browse Frames</a>`;
+    itemsBox.innerHTML = '<p class="sub">Your cart is empty. Browse our frames and pick your favorite shade and lens package.</p><a class="btn pri" href="./frames.html">Browse Frames</a>';
     sumBox.innerHTML = "";
     formBox.style.display = "none";
     return;
@@ -247,21 +244,15 @@ function renderCart() {
   formBox.style.display = "grid";
   itemsBox.innerHTML = cart.map((item, idx) => {
     const linePrice = (item.framePrice + item.lensPrice) * item.qty;
-    return `
-      <div class="cart-item">
-        <div class="cart-item-top">
-          <span>${item.name} × ${item.qty}</span>
-          <span>${formatINR(linePrice)}</span>
-        </div>
-        <div class="cart-item-meta">Shade: ${item.shade}</div>
-        <div class="cart-item-meta">Lens: ${item.lensLabel} (+${formatINR(item.lensPrice)})</div>
-        <div class="cart-item-meta">Delivery: ${item.deliveryLabel}</div>
-        <div class="cart-item-actions">
-          <span class="mono">Unit: ${formatINR(item.framePrice + item.lensPrice)}</span>
-          <button type="button" class="rm-btn" data-remove-idx="${idx}">Remove</button>
-        </div>
-      </div>
-    `;
+    return (
+      '<div class="cart-item">' +
+        '<div class="cart-item-top"><span>' + item.name + ' × ' + item.qty + '</span><span>' + formatINR(linePrice) + '</span></div>' +
+        '<div class="cart-item-meta">Shade: ' + item.shade + '</div>' +
+        '<div class="cart-item-meta">Lens: ' + item.lensLabel + ' (+' + formatINR(item.lensPrice) + ')</div>' +
+        '<div class="cart-item-meta">Delivery: ' + item.deliveryLabel + '</div>' +
+        '<div class="cart-item-actions"><span class="mono">Unit: ' + formatINR(item.framePrice + item.lensPrice) + '</span><button type="button" class="rm-btn" data-remove-idx="' + idx + '">Remove</button></div>' +
+      '</div>'
+    );
   }).join("");
 
   itemsBox.querySelectorAll("[data-remove-idx]").forEach(btn => {
@@ -273,13 +264,12 @@ function renderCart() {
     };
   });
 
-  const { subtotal, deliveryTotal, discount, grandTotal } = calcCartTotals(cart);
-  sumBox.innerHTML = `
-    <div class="sum-row"><span>Frames &amp; Lenses Subtotal</span><span>${formatINR(subtotal)}</span></div>
-    <div class="sum-row"><span>Delivery Charges</span><span>${deliveryTotal === 0 ? "FREE" : formatINR(deliveryTotal)}</span></div>
-    ${discount > 0 ? `<div class="sum-row" style="color:var(--ok)"><span>Offer Applied (AYAN200)</span><span>− ${formatINR(discount)}</span></div>` : ""}
-    <div class="sum-row total"><span>Total Payable</span><span>${formatINR(grandTotal)}</span></div>
-  `;
+  const totals = calcCartTotals(cart);
+  sumBox.innerHTML =
+    '<div class="sum-row"><span>Frames &amp; Lenses Subtotal</span><span>' + formatINR(totals.subtotal) + '</span></div>' +
+    '<div class="sum-row"><span>Delivery Charges</span><span>' + (totals.deliveryTotal === 0 ? "FREE" : formatINR(totals.deliveryTotal)) + '</span></div>' +
+    (totals.discount > 0 ? '<div class="sum-row" style="color:var(--ok)"><span>Offer Applied (AYAN200)</span><span>− ' + formatINR(totals.discount) + '</span></div>' : '') +
+    '<div class="sum-row total"><span>Total Payable</span><span>' + formatINR(totals.grandTotal) + '</span></div>';
 }
 
 function openCartDrawer() {
@@ -298,7 +288,7 @@ document.querySelectorAll("[data-open-cart]").forEach(btn => {
 if ($("closeCart")) $("closeCart").onclick = closeCartDrawer;
 if ($("cartBackdrop")) $("cartBackdrop").onclick = closeCartDrawer;
 
-/* Place order via WhatsApp from cart & empty cart afterward */
+/* Place order on WhatsApp & clear cart */
 if ($("checkoutForm")) {
   $("checkoutForm").onsubmit = e => {
     e.preventDefault();
@@ -311,29 +301,30 @@ if ($("checkoutForm")) {
     const note = $("custNote").value.trim();
     if (!name || !phone || !address) return;
 
-    const { subtotal, deliveryTotal, discount, grandTotal } = calcCartTotals(cart);
+    const totals = calcCartTotals(cart);
+    const itemLines = cart.map((item, i) =>
+      (i + 1) + ". *" + item.name + "* (Qty: " + item.qty + ")\n" +
+      "   • Shade: " + item.shade + "\n" +
+      "   • Lens: " + item.lensLabel + "\n" +
+      "   • Delivery: " + item.deliveryLabel + "\n" +
+      "   • Item Total: " + formatINR((item.framePrice + item.lensPrice) * item.qty)
+    );
+
     const lines = [
       "*NEW ORDER — AYAN OPTICS*",
       "--------------------------------",
-      ...cart.map((item, i) =>
-        `${i + 1}. *${item.name}* (Qty: ${item.qty})
-   • Shade: ${item.shade}
-   • Lens: ${item.lensLabel}
-   • Delivery: ${item.deliveryLabel}
-   • Item Total: ${formatINR((item.framePrice + item.lensPrice) * item.qty)}`
-      ),
+      itemLines.join("\n"),
       "--------------------------------",
-      `Subtotal: ${formatINR(subtotal)}`,
-      `Delivery: ${deliveryTotal === 0 ? "FREE" : formatINR(deliveryTotal)}`,
-      discount > 0 ? `Offer Discount: -${formatINR(discount)}` : "",
-      `*Grand Total: ${formatINR(grandTotal)}*`,
+      "Subtotal: " + formatINR(totals.subtotal),
+      "Delivery: " + (totals.deliveryTotal === 0 ? "FREE" : formatINR(totals.deliveryTotal)),
+      totals.discount > 0 ? "Offer Discount: -" + formatINR(totals.discount) : "",
+      "*Grand Total: " + formatINR(totals.grandTotal) + "*",
       "--------------------------------",
-      `*Customer:* ${name}`,
-      `*Contact:* ${phone}`,
-      `*Address / Pickup:* ${address}`,
-      note ? `*Note / Rx:* ${note}` : ""
-    ].filter(Boolean).join("
-");
+      "*Customer:* " + name,
+      "*Contact:* " + phone,
+      "*Address / Pickup:* " + address,
+      note ? "*Note / Rx:* " + note : ""
+    ].filter(Boolean).join("\n");
 
     const waUrl = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
     clearCart();
@@ -343,58 +334,22 @@ if ($("checkoutForm")) {
   };
 }
 
-/* Render catalog cards (frames.html) */
-function renderCatalog(filterCat = "all") {
-  const grid = $("catalogGrid");
-  if (!grid) return;
-
-  const list = filterCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === filterCat);
-  grid.innerHTML = list.map(p => {
-    const save = p.mrp - p.price;
-    const dots = p.shades.map(s => `<span class="shade-dot" style="background:${s.color}" title="${s.name}"></span>`).join("");
-    return `
-      <article class="frame-card">
-        <a class="card-link" href="./product.html?id=${encodeURIComponent(p.id)}">
-          <div class="card-top-badges">
-            <span class="badge ${p.inStock ? "stock" : "out"}">${p.inStock ? "In Stock" : "Out of Stock"}</span>
-            <div class="shade-dots" aria-label="Available shades">${dots}</div>
-          </div>
-          <img class="frame-thumb" src="${p.img}" alt="${p.name}" loading="lazy">
-          <span class="eyebrow" style="margin:0">${p.categoryLabel}</span>
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-          <dl class="frame-meta">
-            <div><dt>Material</dt><dd>${p.material}</dd></div>
-            <div><dt>Rim</dt><dd>${p.rim}</dd></div>
-            <div><dt>Weight</dt><dd>${p.weight}</dd></div>
-          </dl>
-          <div class="frame-price-row">
-            <div>
-              <span class="frame-price">${formatINR(p.price)}</span>
-              <span class="frame-mrp">${formatINR(p.mrp)}</span>
-            </div>
-            <span class="frame-note">Save ${formatINR(save)}</span>
-          </div>
-        </a>
-        <a class="btn pri" href="./product.html?id=${encodeURIComponent(p.id)}">View Shades, 360° &amp; Order →</a>
-      </article>
-    `;
-  }).join("");
-}
-
+/* Filter static frame cards on frames.html */
 const filterBtns = document.querySelectorAll(".filter-btn");
-if ($("catalogGrid")) {
+const frameCards = document.querySelectorAll(".frame-card[data-category]");
+function applyFilter(cat) {
+  filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === cat));
+  frameCards.forEach(card => {
+    card.style.display = (cat === "all" || card.dataset.category === cat) ? "" : "none";
+  });
+}
+if (filterBtns.length && frameCards.length) {
   const params = new URLSearchParams(window.location.search);
   const initialCat = params.get("cat") || "all";
+  applyFilter(initialCat);
   filterBtns.forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.filter === initialCat);
-    btn.onclick = () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach(b => b.classList.toggle("active", b === btn));
-      renderCatalog(cat);
-    };
+    btn.onclick = () => applyFilter(btn.dataset.filter);
   });
-  renderCatalog(initialCat);
 }
 
 /* Product detail page (product.html) */
@@ -421,27 +376,22 @@ if ($("pdpRoot")) {
   imgEl.src = product.img;
   imgEl.alt = product.name;
 
-  $("pdpSpecs").innerHTML = `
-    <div><dt>Material</dt><dd>${product.material}</dd></div>
-    <div><dt>Rim Style</dt><dd>${product.rim}</dd></div>
-    <div><dt>Weight</dt><dd>${product.weight}</dd></div>
-  `;
+  $("pdpSpecs").innerHTML =
+    "<div><dt>Material</dt><dd>" + product.material + "</dd></div>" +
+    "<div><dt>Rim Style</dt><dd>" + product.rim + "</dd></div>" +
+    "<div><dt>Weight</dt><dd>" + product.weight + "</dd></div>";
 
   function applyAngle(deg) {
     angle = ((deg + 180) % 360 + 360) % 360 - 180;
     const rad = (angle * Math.PI) / 180;
-    const scaleX = Math.cos(rad);
     const skewY = Math.sin(rad) * 4;
-    imgEl.style.transform = `perspective(700px) rotateY(${angle}deg) skewY(${skewY}deg)`;
+    imgEl.style.transform = "perspective(700px) rotateY(" + angle + "deg) skewY(" + skewY + "deg)";
     if ($("angleSlider")) $("angleSlider").value = String(Math.round(angle));
-    if ($("angleLabel")) $("angleLabel").textContent = `360° View · ${Math.round(angle)}° (Drag or slide to spin)`;
-    void scaleX;
+    if ($("angleLabel")) $("angleLabel").textContent = "360° View · " + Math.round(angle) + "° (Drag or slide to spin)";
   }
 
   const slider = $("angleSlider");
-  if (slider) {
-    slider.oninput = () => applyAngle(Number(slider.value));
-  }
+  if (slider) slider.oninput = () => applyAngle(Number(slider.value));
 
   const viewer = $("viewer360");
   let dragging = false;
@@ -456,8 +406,7 @@ if ($("pdpRoot")) {
     };
     viewer.onpointermove = e => {
       if (!dragging) return;
-      const dx = e.clientX - startX;
-      applyAngle(startAngle + dx * 0.6);
+      applyAngle(startAngle + (e.clientX - startX) * 0.6);
     };
     viewer.onpointerup = () => { dragging = false; };
     viewer.onpointercancel = () => { dragging = false; };
@@ -489,17 +438,16 @@ if ($("pdpRoot")) {
     };
   }
 
-  /* Shade swatches */
   const swatchBox = $("shadeSwatches");
   function renderSwatches() {
     $("selectedShadeName").textContent = selectedShade.name;
     imgEl.style.filter = selectedShade.filter;
-    swatchBox.innerHTML = product.shades.map((s, idx) => `
-      <button type="button" class="swatch-btn ${s.name === selectedShade.name ? "active" : ""}" data-shade-idx="${idx}">
-        <span class="shade-dot" style="background:${s.color}"></span>
-        <span>${s.name}</span>
-      </button>
-    `).join("");
+    swatchBox.innerHTML = product.shades.map((s, idx) =>
+      '<button type="button" class="swatch-btn ' + (s.name === selectedShade.name ? "active" : "") + '" data-shade-idx="' + idx + '">' +
+        '<span class="shade-dot" style="background:' + s.color + '"></span>' +
+        '<span>' + s.name + '</span>' +
+      '</button>'
+    ).join("");
     swatchBox.querySelectorAll("[data-shade-idx]").forEach(btn => {
       btn.onclick = () => {
         selectedShade = product.shades[Number(btn.dataset.shadeIdx)];
@@ -509,7 +457,6 @@ if ($("pdpRoot")) {
   }
   renderSwatches();
 
-  /* Dynamic price calculation */
   function getSelectedConfig() {
     const lensInput = document.querySelector('input[name="lensPkg"]:checked');
     const delivInput = document.querySelector('input[name="deliveryOpt"]:checked');
@@ -526,9 +473,7 @@ if ($("pdpRoot")) {
     const discount = subtotal >= 1499 ? 200 : 0;
     const total = Math.max(0, subtotal + deliveryFee - discount);
 
-    if ($("stdShipFee")) {
-      $("stdShipFee").textContent = subtotal >= 999 ? "FREE" : "+ ₹60";
-    }
+    if ($("stdShipFee")) $("stdShipFee").textContent = subtotal >= 999 ? "FREE" : "+ ₹60";
     $("pdpTotalPrice").textContent = formatINR(total);
     return { qty, lensPrice, lensLabel, deliveryFee, deliveryLabel, subtotal, discount, total };
   }
@@ -562,7 +507,7 @@ if ($("pdpRoot")) {
       qty: cfg.qty
     });
     if ($("pdpToast")) {
-      $("pdpToast").textContent = `Added ${product.name} (${selectedShade.name}) to cart.`;
+      $("pdpToast").textContent = "Added " + product.name + " (" + selectedShade.name + ") to cart.";
     }
     if (openAfter) openCartDrawer();
   }
@@ -571,23 +516,19 @@ if ($("pdpRoot")) {
   $("buyNowBtn").onclick = () => handleAdd(true);
   if ($("mobileBuyBtn")) $("mobileBuyBtn").onclick = () => handleAdd(true);
 
-  /* Related frames */
   const relGrid = $("relatedGrid");
   if (relGrid) {
     const others = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
-    relGrid.innerHTML = others.map(p => `
-      <article class="frame-card">
-        <a class="card-link" href="./product.html?id=${encodeURIComponent(p.id)}">
-          <img class="frame-thumb" src="${p.img}" alt="${p.name}" loading="lazy">
-          <span class="eyebrow" style="margin:0">${p.categoryLabel}</span>
-          <h3>${p.name}</h3>
-          <div class="frame-price-row">
-            <span class="frame-price">${formatINR(p.price)}</span>
-            <span class="frame-note">View details →</span>
-          </div>
-        </a>
-      </article>
-    `).join("");
+    relGrid.innerHTML = others.map(p =>
+      '<article class="frame-card">' +
+        '<a class="card-link" href="./product.html?id=' + encodeURIComponent(p.id) + '">' +
+          '<img class="frame-thumb" src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+          '<span class="eyebrow" style="margin:0">' + p.categoryLabel + '</span>' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="frame-price-row"><span class="frame-price">' + formatINR(p.price) + '</span><span class="frame-note">View details →</span></div>' +
+        '</a>' +
+      '</article>'
+    ).join("");
   }
 }
 
@@ -692,5 +633,4 @@ document.querySelectorAll("[data-copy]").forEach(b => {
   };
 });
 
-/* Initial cart badge sync */
 renderCart();
