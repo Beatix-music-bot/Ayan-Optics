@@ -1,3 +1,4 @@
+
 const PHONE = "919064741156";
 const CART_KEY = "ayan_optics_cart_v1";
 const $ = id => document.getElementById(id);
@@ -148,27 +149,18 @@ const PRODUCTS = [
   }
 ];
 
-/* Lens on / off (index page) */
-const hero = $("hero");
-const lb = $("lensBtn");
-if (hero && lb) {
-  lb.onclick = () => {
-    const on = lb.getAttribute("aria-pressed") !== "true";
-    lb.setAttribute("aria-pressed", String(on));
-    hero.classList.toggle("off", !on);
-    lb.textContent = on ? "Lens on · tap to take it off" : "Lens off · tap to put it back on";
-  };
-}
-
-/* Index carousel buttons */
+/* Index carousel */
 const rail = $("rail");
-const go = d => {
+
+const go = direction => {
   if (!rail || !rail.firstElementChild) return;
+
   rail.scrollBy({
-    left: d * (rail.firstElementChild.offsetWidth + 16),
+    left: direction * (rail.firstElementChild.offsetWidth + 16),
     behavior: reduce() ? "auto" : "smooth"
   });
 };
+
 if ($("prev")) $("prev").onclick = () => go(-1);
 if ($("next")) $("next").onclick = () => go(1);
 
@@ -178,53 +170,88 @@ function loadCart() {
     const raw = localStorage.getItem(CART_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
+  } catch {
     return [];
   }
 }
+
 function saveCart(items) {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
-  } catch (e) {}
+  } catch {}
+
   renderCart();
 }
+
 function clearCart() {
   try {
     localStorage.removeItem(CART_KEY);
-  } catch (e) {}
+  } catch {}
+
   renderCart();
 }
 
 function addItemToCart(item) {
   const cart = loadCart();
-  const key = item.id + "|" + item.shade + "|" + item.lensLabel + "|" + item.deliveryLabel;
+
+  const key = [
+    item.id,
+    item.shade,
+    item.lensLabel,
+    item.deliveryLabel
+  ].join("|");
+
   const existing = cart.find(x => x.key === key);
+
   if (existing) {
     existing.qty += item.qty;
   } else {
-    cart.push(Object.assign({}, item, { key: key }));
+    cart.push({ ...item, key });
   }
+
   saveCart(cart);
 }
 
+/* Cart calculations */
 function calcCartTotals(cart) {
   let subtotal = 0;
   let deliveryTotal = 0;
+
   cart.forEach(item => {
-    subtotal += (item.framePrice + item.lensPrice) * item.qty;
-    deliveryTotal += item.deliveryFee;
+    const quantity = Math.max(1, Number(item.qty) || 1);
+
+    subtotal +=
+      ((Number(item.framePrice) || 0) +
+      (Number(item.lensPrice) || 0)) * quantity;
+
+    deliveryTotal +=
+      (Number(item.deliveryFee) || 0) * quantity;
   });
+
   if (subtotal >= 999) {
-    deliveryTotal = cart.reduce((acc, item) => acc + (item.deliveryFee === 60 ? 0 : item.deliveryFee), 0);
+    deliveryTotal = 0;
   }
+
   const discount = subtotal >= 1499 ? 200 : 0;
   const grandTotal = Math.max(0, subtotal + deliveryTotal - discount);
-  return { subtotal, deliveryTotal, discount, grandTotal };
+
+  return {
+    subtotal,
+    deliveryTotal,
+    discount,
+    grandTotal
+  };
 }
 
+/* Render cart */
 function renderCart() {
   const cart = loadCart();
-  const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  const totalCount = cart.reduce(
+    (sum, item) => sum + (Number(item.qty) || 0),
+    0
+  );
+
   document.querySelectorAll("[data-cart-count]").forEach(el => {
     el.textContent = String(totalCount);
   });
@@ -232,25 +259,40 @@ function renderCart() {
   const itemsBox = $("cartItems");
   const sumBox = $("cartSummary");
   const formBox = $("checkoutForm");
+
   if (!itemsBox || !sumBox || !formBox) return;
 
   if (!cart.length) {
-    itemsBox.innerHTML = '<p class="sub">Your cart is empty. Browse our frames and pick your favorite shade and lens package.</p><a class="btn pri" href="./frames.html">Browse Frames</a>';
+    itemsBox.innerHTML =
+      '<p class="sub">Your cart is empty. Browse our frames and pick your favorite shade and lens package.</p>' +
+      '<a class="btn pri" href="./frames.html">Browse Frames</a>';
+
     sumBox.innerHTML = "";
     formBox.style.display = "none";
     return;
   }
 
   formBox.style.display = "grid";
+
   itemsBox.innerHTML = cart.map((item, idx) => {
-    const linePrice = (item.framePrice + item.lensPrice) * item.qty;
+    const linePrice =
+      ((Number(item.framePrice) || 0) +
+      (Number(item.lensPrice) || 0)) *
+      (Number(item.qty) || 1);
+
     return (
       '<div class="cart-item">' +
-        '<div class="cart-item-top"><span>' + item.name + ' × ' + item.qty + '</span><span>' + formatINR(linePrice) + '</span></div>' +
-        '<div class="cart-item-meta">Shade: ' + item.shade + '</div>' +
-        '<div class="cart-item-meta">Lens: ' + item.lensLabel + ' (+' + formatINR(item.lensPrice) + ')</div>' +
-        '<div class="cart-item-meta">Delivery: ' + item.deliveryLabel + '</div>' +
-        '<div class="cart-item-actions"><span class="mono">Unit: ' + formatINR(item.framePrice + item.lensPrice) + '</span><button type="button" class="rm-btn" data-remove-idx="' + idx + '">Remove</button></div>' +
+        '<div class="cart-item-top">' +
+          '<span>' + escapeHTML(item.name) + ' × ' + item.qty + '</span>' +
+          '<span>' + formatINR(linePrice) + '</span>' +
+        '</div>' +
+        '<div class="cart-item-meta">Shade: ' + escapeHTML(item.shade) + '</div>' +
+        '<div class="cart-item-meta">Lens: ' + escapeHTML(item.lensLabel) + ' (+' + formatINR(item.lensPrice) + ')</div>' +
+        '<div class="cart-item-meta">Delivery: ' + escapeHTML(item.deliveryLabel) + '</div>' +
+        '<div class="cart-item-actions">' +
+          '<span class="mono">Unit: ' + formatINR((Number(item.framePrice) || 0) + (Number(item.lensPrice) || 0)) + '</span>' +
+          '<button type="button" class="rm-btn" data-remove-idx="' + idx + '">Remove</button>' +
+        '</div>' +
       '</div>'
     );
   }).join("");
@@ -259,24 +301,42 @@ function renderCart() {
     btn.onclick = () => {
       const idx = Number(btn.dataset.removeIdx);
       const updated = loadCart();
+
       updated.splice(idx, 1);
       saveCart(updated);
     };
   });
 
   const totals = calcCartTotals(cart);
+
   sumBox.innerHTML =
     '<div class="sum-row"><span>Frames &amp; Lenses Subtotal</span><span>' + formatINR(totals.subtotal) + '</span></div>' +
     '<div class="sum-row"><span>Delivery Charges</span><span>' + (totals.deliveryTotal === 0 ? "FREE" : formatINR(totals.deliveryTotal)) + '</span></div>' +
-    (totals.discount > 0 ? '<div class="sum-row" style="color:var(--ok)"><span>Offer Applied (AYAN200)</span><span>− ' + formatINR(totals.discount) + '</span></div>' : '') +
+    (totals.discount > 0
+      ? '<div class="sum-row" style="color:var(--ok)"><span>Offer Applied (AYAN200)</span><span>− ' + formatINR(totals.discount) + '</span></div>'
+      : '') +
     '<div class="sum-row total"><span>Total Payable</span><span>' + formatINR(totals.grandTotal) + '</span></div>';
 }
 
+/* Escape user/product text before inserting into HTML */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+/* Cart drawer */
 function openCartDrawer() {
   renderCart();
+
   if ($("cartBackdrop")) $("cartBackdrop").hidden = false;
   if ($("cartDrawer")) $("cartDrawer").hidden = false;
 }
+
 function closeCartDrawer() {
   if ($("cartBackdrop")) $("cartBackdrop").hidden = true;
   if ($("cartDrawer")) $("cartDrawer").hidden = true;
@@ -285,35 +345,51 @@ function closeCartDrawer() {
 document.querySelectorAll("[data-open-cart]").forEach(btn => {
   btn.onclick = openCartDrawer;
 });
+
 if ($("closeCart")) $("closeCart").onclick = closeCartDrawer;
 if ($("cartBackdrop")) $("cartBackdrop").onclick = closeCartDrawer;
 
-/* Place order on WhatsApp & clear cart */
+/* WhatsApp checkout */
 if ($("checkoutForm")) {
-  $("checkoutForm").onsubmit = e => {
-    e.preventDefault();
+  $("checkoutForm").onsubmit = event => {
+    event.preventDefault();
+
     const cart = loadCart();
     if (!cart.length) return;
 
-    const name = $("custName").value.trim();
-    const phone = $("custPhone").value.trim();
-    const address = $("custAddress").value.trim();
-    const note = $("custNote").value.trim();
-    if (!name || !phone || !address) return;
+    const name = $("custName")?.value.trim() || "";
+    const phone = $("custPhone")?.value.trim() || "";
+    const address = $("custAddress")?.value.trim() || "";
+    const note = $("custNote")?.value.trim() || "";
+
+    if (!name || !phone || !address) {
+      alert("Please enter your name, contact number and address.");
+      return;
+    }
+
+    if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) {
+      alert("Please enter a valid contact number.");
+      return;
+    }
 
     const totals = calcCartTotals(cart);
-    const itemLines = cart.map((item, i) =>
-      (i + 1) + ". *" + item.name + "* (Qty: " + item.qty + ")\n" +
-      "   • Shade: " + item.shade + "\n" +
-      "   • Lens: " + item.lensLabel + "\n" +
-      "   • Delivery: " + item.deliveryLabel + "\n" +
-      "   • Item Total: " + formatINR((item.framePrice + item.lensPrice) * item.qty)
+
+    const itemLines = cart.map(item =>
+      "*" + item.name + "* (Qty: " + item.qty + ")\n" +
+      "Shade: " + item.shade + "\n" +
+      "Lens: " + item.lensLabel + "\n" +
+      "Delivery: " + item.deliveryLabel + "\n" +
+      "Item Total: " + formatINR(
+        ((Number(item.framePrice) || 0) +
+        (Number(item.lensPrice) || 0)) *
+        (Number(item.qty) || 1)
+      )
     );
 
     const lines = [
       "*NEW ORDER — AYAN OPTICS*",
       "--------------------------------",
-      itemLines.join("\n"),
+      itemLines.join("\n\n"),
       "--------------------------------",
       "Subtotal: " + formatINR(totals.subtotal),
       "Delivery: " + (totals.deliveryTotal === 0 ? "FREE" : formatINR(totals.deliveryTotal)),
@@ -323,36 +399,54 @@ if ($("checkoutForm")) {
       "*Customer:* " + name,
       "*Contact:* " + phone,
       "*Address / Pickup:* " + address,
-      note ? "*Note / Rx:* " + note : ""
+      note ? "*Note:* " + note : ""
     ].filter(Boolean).join("\n");
 
-    const waUrl = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
+    const waUrl =
+      "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
+
+    const waWindow = window.open(waUrl, "_blank");
+
+    if (!waWindow) {
+      alert("WhatsApp could not open. Please allow pop-ups and try again.");
+      return;
+    }
+
     clearCart();
     $("checkoutForm").reset();
     closeCartDrawer();
-    window.open(waUrl, "_blank", "noopener");
   };
 }
 
-/* Filter static frame cards on frames.html */
+/* Frames page filtering */
 const filterBtns = document.querySelectorAll(".filter-btn");
 const frameCards = document.querySelectorAll(".frame-card[data-category]");
-function applyFilter(cat) {
-  filterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === cat));
+
+function applyFilter(category) {
+  filterBtns.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === category);
+  });
+
   frameCards.forEach(card => {
-    card.style.display = (cat === "all" || card.dataset.category === cat) ? "" : "none";
+    card.style.display =
+      category === "all" || card.dataset.category === category
+        ? ""
+        : "none";
   });
 }
+
 if (filterBtns.length && frameCards.length) {
   const params = new URLSearchParams(window.location.search);
   const initialCat = params.get("cat") || "all";
+
   applyFilter(initialCat);
+
   filterBtns.forEach(btn => {
     btn.onclick = () => applyFilter(btn.dataset.filter);
   });
 }
 
-/* Product detail page (product.html) */
+/* Product detail page */
 if ($("pdpRoot")) {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -377,17 +471,25 @@ if ($("pdpRoot")) {
   imgEl.alt = product.name;
 
   $("pdpSpecs").innerHTML =
-    "<div><dt>Material</dt><dd>" + product.material + "</dd></div>" +
-    "<div><dt>Rim Style</dt><dd>" + product.rim + "</dd></div>" +
-    "<div><dt>Weight</dt><dd>" + product.weight + "</dd></div>";
+    "<div><dt>Material</dt><dd>" + escapeHTML(product.material) + "</dd></div>" +
+    "<div><dt>Rim Style</dt><dd>" + escapeHTML(product.rim) + "</dd></div>" +
+    "<div><dt>Weight</dt><dd>" + escapeHTML(product.weight) + "</dd></div>";
 
-  function applyAngle(deg) {
-    angle = ((deg + 180) % 360 + 360) % 360 - 180;
-    const rad = (angle * Math.PI) / 180;
-    const skewY = Math.sin(rad) * 4;
-    imgEl.style.transform = "perspective(700px) rotateY(" + angle + "deg) skewY(" + skewY + "deg)";
+  function applyAngle(degrees) {
+    angle = ((degrees + 180) % 360 + 360) % 360 - 180;
+
+    const radians = (angle * Math.PI) / 180;
+    const skewY = Math.sin(radians) * 4;
+
+    imgEl.style.transform =
+      "perspective(700px) rotateY(" + angle + "deg) skewY(" + skewY + "deg)";
+
     if ($("angleSlider")) $("angleSlider").value = String(Math.round(angle));
-    if ($("angleLabel")) $("angleLabel").textContent = "360° View · " + Math.round(angle) + "° (Drag or slide to spin)";
+
+    if ($("angleLabel")) {
+      $("angleLabel").textContent =
+        "360° View · " + Math.round(angle) + "° (Drag or slide to spin)";
+    }
   }
 
   const slider = $("angleSlider");
@@ -397,19 +499,26 @@ if ($("pdpRoot")) {
   let dragging = false;
   let startX = 0;
   let startAngle = 0;
+
   if (viewer) {
-    viewer.onpointerdown = e => {
+    viewer.onpointerdown = event => {
       dragging = true;
-      startX = e.clientX;
+      startX = event.clientX;
       startAngle = angle;
-      viewer.setPointerCapture(e.pointerId);
+
+      if (viewer.setPointerCapture) {
+        viewer.setPointerCapture(event.pointerId);
+      }
     };
-    viewer.onpointermove = e => {
+
+    viewer.onpointermove = event => {
       if (!dragging) return;
-      applyAngle(startAngle + (e.clientX - startX) * 0.6);
+      applyAngle(startAngle + (event.clientX - startX) * 0.6);
     };
-    viewer.onpointerup = () => { dragging = false; };
-    viewer.onpointercancel = () => { dragging = false; };
+
+    viewer.onpointerup = () => dragging = false;
+    viewer.onpointercancel = () => dragging = false;
+    viewer.onlostpointercapture = () => dragging = false;
   }
 
   if ($("autoSpinBtn")) {
@@ -417,37 +526,49 @@ if ($("pdpRoot")) {
       if (spinTimer) {
         clearInterval(spinTimer);
         spinTimer = null;
+
         $("autoSpinBtn").classList.remove("active");
         $("autoSpinBtn").textContent = "Auto 360° Spin";
       } else {
         $("autoSpinBtn").classList.add("active");
         $("autoSpinBtn").textContent = "Stop Spin";
+
         spinTimer = setInterval(() => applyAngle(angle + 4), 40);
       }
     };
   }
+
   if ($("resetAngleBtn")) {
     $("resetAngleBtn").onclick = () => {
       if (spinTimer) {
         clearInterval(spinTimer);
         spinTimer = null;
-        $("autoSpinBtn").classList.remove("active");
-        $("autoSpinBtn").textContent = "Auto 360° Spin";
+
+        if ($("autoSpinBtn")) {
+          $("autoSpinBtn").classList.remove("active");
+          $("autoSpinBtn").textContent = "Auto 360° Spin";
+        }
       }
+
       applyAngle(0);
     };
   }
 
   const swatchBox = $("shadeSwatches");
+
   function renderSwatches() {
     $("selectedShadeName").textContent = selectedShade.name;
     imgEl.style.filter = selectedShade.filter;
-    swatchBox.innerHTML = product.shades.map((s, idx) =>
-      '<button type="button" class="swatch-btn ' + (s.name === selectedShade.name ? "active" : "") + '" data-shade-idx="' + idx + '">' +
-        '<span class="shade-dot" style="background:' + s.color + '"></span>' +
-        '<span>' + s.name + '</span>' +
+
+    swatchBox.innerHTML = product.shades.map((shade, idx) =>
+      '<button type="button" class="swatch-btn ' +
+      (shade.name === selectedShade.name ? "active" : "") +
+      '" data-shade-idx="' + idx + '">' +
+        '<span class="shade-dot" style="background:' + shade.color + '"></span>' +
+        '<span>' + escapeHTML(shade.name) + '</span>' +
       '</button>'
     ).join("");
+
     swatchBox.querySelectorAll("[data-shade-idx]").forEach(btn => {
       btn.onclick = () => {
         selectedShade = product.shades[Number(btn.dataset.shadeIdx)];
@@ -455,181 +576,281 @@ if ($("pdpRoot")) {
       };
     });
   }
+
   renderSwatches();
 
   function getSelectedConfig() {
     const lensInput = document.querySelector('input[name="lensPkg"]:checked');
-    const delivInput = document.querySelector('input[name="deliveryOpt"]:checked');
-    const qty = Math.max(1, Math.min(20, Number($("pdpQty").value) || 1));
-    $("pdpQty").value = String(qty);
+    const deliveryInput = document.querySelector('input[name="deliveryOpt"]:checked');
+
+    const qtyInput = $("pdpQty");
+    const qty = Math.max(1, Math.min(20, Number(qtyInput.value) || 1));
+
+    qtyInput.value = String(qty);
 
     const lensPrice = lensInput ? Number(lensInput.value) : 0;
     const lensLabel = lensInput ? lensInput.dataset.label : "Frame Only";
-    const rawDeliv = delivInput ? Number(delivInput.value) : 0;
-    const deliveryLabel = delivInput ? delivInput.dataset.label : "Store Pickup";
+
+    const rawDelivery = deliveryInput ? Number(deliveryInput.value) : 0;
+    const deliveryLabel = deliveryInput ? deliveryInput.dataset.label : "Store Pickup";
 
     const subtotal = (product.price + lensPrice) * qty;
-    const deliveryFee = (rawDeliv === 60 && subtotal >= 999) ? 0 : rawDeliv;
+    const deliveryFee = subtotal >= 999 ? 0 : rawDelivery * qty;
     const discount = subtotal >= 1499 ? 200 : 0;
     const total = Math.max(0, subtotal + deliveryFee - discount);
 
-    if ($("stdShipFee")) $("stdShipFee").textContent = subtotal >= 999 ? "FREE" : "+ ₹60";
+    if ($("stdShipFee")) {
+      $("stdShipFee").textContent = subtotal >= 999 ? "FREE" : "+ ₹60";
+    }
+
     $("pdpTotalPrice").textContent = formatINR(total);
-    return { qty, lensPrice, lensLabel, deliveryFee, deliveryLabel, subtotal, discount, total };
+
+    return {
+      qty,
+      lensPrice,
+      lensLabel,
+      deliveryFee,
+      deliveryLabel,
+      subtotal,
+      discount,
+      total
+    };
   }
 
-  document.querySelectorAll('input[name="lensPkg"], input[name="deliveryOpt"]').forEach(el => {
-    el.onchange = getSelectedConfig;
+  document.querySelectorAll(
+    'input[name="lensPkg"], input[name="deliveryOpt"]'
+  ).forEach(input => {
+    input.onchange = getSelectedConfig;
   });
+
   $("pdpQty").oninput = getSelectedConfig;
-  $("qtyMinus").onclick = () => {
-    $("pdpQty").value = String(Math.max(1, Number($("pdpQty").value) - 1));
-    getSelectedConfig();
-  };
-  $("qtyPlus").onclick = () => {
-    $("pdpQty").value = String(Math.min(20, Number($("pdpQty").value) + 1));
-    getSelectedConfig();
-  };
+
+  if ($("qtyMinus")) {
+    $("qtyMinus").onclick = () => {
+      $("pdpQty").value =
+        String(Math.max(1, Number($("pdpQty").value) - 1));
+
+      getSelectedConfig();
+    };
+  }
+
+  if ($("qtyPlus")) {
+    $("qtyPlus").onclick = () => {
+      $("pdpQty").value =
+        String(Math.min(20, Number($("pdpQty").value) + 1));
+
+      getSelectedConfig();
+    };
+  }
+
   getSelectedConfig();
 
   function handleAdd(openAfter) {
     if (!product.inStock) return;
-    const cfg = getSelectedConfig();
+
+    const config = getSelectedConfig();
+
     addItemToCart({
       id: product.id,
       name: product.name,
       framePrice: product.price,
       shade: selectedShade.name,
-      lensPrice: cfg.lensPrice,
-      lensLabel: cfg.lensLabel,
-      deliveryFee: cfg.deliveryFee,
-      deliveryLabel: cfg.deliveryLabel,
-      qty: cfg.qty
+      lensPrice: config.lensPrice,
+      lensLabel: config.lensLabel,
+      deliveryFee: config.deliveryFee,
+      deliveryLabel: config.deliveryLabel,
+      qty: config.qty
     });
+
     if ($("pdpToast")) {
-      $("pdpToast").textContent = "Added " + product.name + " (" + selectedShade.name + ") to cart.";
+      $("pdpToast").textContent =
+        "Added " + product.name + " (" + selectedShade.name + ") to cart.";
     }
+
     if (openAfter) openCartDrawer();
   }
 
-  $("addToCartBtn").onclick = () => handleAdd(false);
-  $("buyNowBtn").onclick = () => handleAdd(true);
-  if ($("mobileBuyBtn")) $("mobileBuyBtn").onclick = () => handleAdd(true);
+  if ($("addToCartBtn")) {
+    $("addToCartBtn").onclick = () => handleAdd(false);
+  }
 
-  const relGrid = $("relatedGrid");
-  if (relGrid) {
+  if ($("buyNowBtn")) {
+    $("buyNowBtn").onclick = () => handleAdd(true);
+  }
+
+  if ($("mobileBuyBtn")) {
+    $("mobileBuyBtn").onclick = () => handleAdd(true);
+  }
+
+  const relatedGrid = $("relatedGrid");
+
+  if (relatedGrid) {
     const others = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
-    relGrid.innerHTML = others.map(p =>
+
+    relatedGrid.innerHTML = others.map(p =>
       '<article class="frame-card">' +
         '<a class="card-link" href="./product.html?id=' + encodeURIComponent(p.id) + '">' +
-          '<img class="frame-thumb" src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
-          '<span class="eyebrow" style="margin:0">' + p.categoryLabel + '</span>' +
-          '<h3>' + p.name + '</h3>' +
-          '<div class="frame-price-row"><span class="frame-price">' + formatINR(p.price) + '</span><span class="frame-note">View details →</span></div>' +
+          '<img class="frame-thumb" src="' + p.img + '" alt="' + escapeHTML(p.name) + '" loading="lazy">' +
+          '<span class="eyebrow" style="margin:0">' + escapeHTML(p.categoryLabel) + '</span>' +
+          '<h3>' + escapeHTML(p.name) + '</h3>' +
+          '<div class="frame-price-row">' +
+            '<span class="frame-price">' + formatINR(p.price) + '</span>' +
+            '<span class="frame-note">View details →</span>' +
+          '</div>' +
         '</a>' +
       '</article>'
     ).join("");
   }
 }
 
-/* Visit helper on index.html */
-const val = n => {
-  const c = document.querySelector('input[name="' + n + '"]:checked');
-  return c ? c.value : "";
+/* Visit helper */
+const val = name => {
+  const checked = document.querySelector(
+    'input[name="' + name + '"]:checked'
+  );
+
+  return checked ? checked.value : "";
 };
+
 function msg() {
-  const w = val("why");
-  const t = val("when");
-  const bn = $("bn");
-  const n = bn ? bn.value.trim() : "";
-  if (!w || !t) return "";
+  const why = val("why");
+  const when = val("when");
+  const nameInput = $("bn");
+  const name = nameInput ? nameInput.value.trim() : "";
+
+  if (!why || !when) return "";
+
   return [
     "Hi Ayan Optics, I’d like to visit.",
-    "Requirement: " + w,
-    "Preferred time: " + t,
-    n ? "Name: " + n : ""
+    "Requirement: " + why,
+    "Preferred time: " + when,
+    name ? "Name: " + name : ""
   ].filter(Boolean).join("\n");
 }
+
 function upd() {
-  const pv = $("pv");
+  const preview = $("pv");
   const send = $("send");
-  if (!pv || !send) return;
-  const m = msg();
-  pv.textContent = m || "Your message will appear here once you choose a requirement and a time.";
-  send.disabled = !m;
+
+  if (!preview || !send) return;
+
+  const message = msg();
+
+  preview.textContent =
+    message ||
+    "Your message will appear here once you choose a requirement and a time.";
+
+  send.disabled = !message;
 }
-document.querySelectorAll('input[name="why"],input[name="when"]').forEach(i => {
-  i.onchange = upd;
+
+document.querySelectorAll('input[name="why"], input[name="when"]').forEach(input => {
+  input.onchange = upd;
 });
+
 if ($("bn")) $("bn").oninput = upd;
+
 if ($("send")) {
   $("send").onclick = () => {
-    const m = msg();
-    if (!m) return;
-    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(m), "_blank", "noopener");
+    const message = msg();
+    if (!message) return;
+
+    window.open(
+      "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message),
+      "_blank",
+      "noopener"
+    );
   };
 }
 
-/* Open / closed status, in shop time (India) */
+/* Shop open / closed status */
 function nowMin() {
   try {
-    const p = new Intl.DateTimeFormat("en-GB", {
+    const parts = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
       hour: "numeric",
       minute: "numeric",
       hourCycle: "h23"
     }).formatToParts(new Date());
-    const g = t => +p.find(x => x.type === t).value;
-    return g("hour") * 60 + g("minute");
-  } catch (e) {
-    const d = new Date();
-    return d.getHours() * 60 + d.getMinutes();
+
+    const get = type => +parts.find(part => part.type === type).value;
+
+    return get("hour") * 60 + get("minute");
+  } catch {
+    const date = new Date();
+    return date.getHours() * 60 + date.getMinutes();
   }
 }
+
 function status() {
-  const m = nowMin(), O = 540, C = 1320;
-  let t, s;
-  if (m >= O && m < C) {
-    s = C - m <= 60 ? "soon" : "open";
-    t = (s === "soon" ? "Closing soon" : "Open now") + " · closes at 10:00 pm";
+  const minutes = nowMin();
+  const opening = 540;
+  const closing = 1320;
+
+  let state;
+  let text;
+
+  if (minutes >= opening && minutes < closing) {
+    state = closing - minutes <= 60 ? "soon" : "open";
+
+    text =
+      (state === "soon" ? "Closing soon" : "Open now") +
+      " · closes at 10:00 pm";
   } else {
-    s = "closed";
-    t = m < O ? "Closed · opens today at 9:00 am" : "Closed · opens tomorrow at 9:00 am";
+    state = "closed";
+
+    text = minutes < opening
+      ? "Closed · opens today at 9:00 am"
+      : "Closed · opens tomorrow at 9:00 am";
   }
-  document.querySelectorAll("[data-status]").forEach(e => {
-    e.textContent = t;
-    e.dataset.state = s;
+
+  document.querySelectorAll("[data-status]").forEach(element => {
+    element.textContent = text;
+    element.dataset.state = state;
   });
 }
+
 status();
 setInterval(status, 60000);
 
 /* Copy address / phone */
-let ct;
-document.querySelectorAll("[data-copy]").forEach(b => {
-  b.onclick = async () => {
-    const text = b.dataset.copy;
-    let ok = false;
+let copyTimer;
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.onclick = async () => {
+    const text = button.dataset.copy;
+    let success = false;
+
     try {
       await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch (e) {
+      success = true;
+    } catch {
       try {
-        const t = document.createElement("textarea");
-        t.value = text;
-        t.setAttribute("readonly", "");
-        t.style.cssText = "position:fixed;opacity:0";
-        document.body.appendChild(t);
-        t.select();
-        ok = document.execCommand("copy");
-        t.remove();
-      } catch (e2) {}
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.cssText = "position:fixed;opacity:0";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        success = document.execCommand("copy");
+        textarea.remove();
+      } catch {}
     }
-    const f = $("cpy");
-    if (!f) return;
-    f.textContent = ok ? b.dataset.what + " copied." : "Could not copy automatically. Please copy: " + text;
-    clearTimeout(ct);
-    ct = setTimeout(() => { f.textContent = ""; }, 4000);
+
+    const feedback = $("cpy");
+    if (!feedback) return;
+
+    feedback.textContent = success
+      ? button.dataset.what + " copied."
+      : "Could not copy automatically. Please copy: " + text;
+
+    clearTimeout(copyTimer);
+
+    copyTimer = setTimeout(() => {
+      feedback.textContent = "";
+    }, 4000);
   };
 });
 
