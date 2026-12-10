@@ -18,7 +18,7 @@
       <a href="./index.html">Home</a>
       <a href="./frames.html" aria-current="page">Frames</a>
       <a href="./index.html#services">Services</a>
-      <a href="./index.html#visit">Find us</a>
+      <a href="./index.html#visit">Find Us</a>
       <button class="cart-pill" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
     </nav>
     <div class="top-right">
@@ -31,7 +31,7 @@
     <section class="catalog-head">
       <p class="eyebrow">Frames Catalog · Ayan Optics</p>
       <h1>Spectacle frames, <em>details &amp; pricing</em></h1>
-      <p class="sub">All frame styles stocked at Dangipara More, Siliguri. Tap any frame to inspect shades, 360° view, delivery options, and place your order on WhatsApp.</p>
+      <p class="sub">All frame styles stocked at Dangipara More, Siliguri. Tap any frame to view shades, 360° preview, pricing, and place an order on WhatsApp.</p>
 
       <div class="promo-strip">
         <span><b>Festival Offer:</b> Flat ₹200 OFF on orders above ₹1,499 with code <code>AYAN200</code></span>
@@ -72,7 +72,7 @@
               <span class="frame-note">4 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=everyday-metal-acetate">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=everyday-metal-acetate">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="reading-glasses">
@@ -94,7 +94,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=reading-glasses">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=reading-glasses">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="sunglasses">
@@ -116,7 +116,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=sunglasses">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=sunglasses">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="kids-frames">
@@ -138,7 +138,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=kids-frames">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=kids-frames">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="blue-cut-screen-frames">
@@ -160,7 +160,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=blue-cut-screen-frames">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=blue-cut-screen-frames">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="rimless-semi-rimless">
@@ -182,7 +182,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=rimless-semi-rimless">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=rimless-semi-rimless">View &amp; Order →</a>
         </article>
 
         <article class="frame-card" data-category="tr90-flexible-frames">
@@ -204,7 +204,7 @@
               <span class="frame-note">3 shades · 360° view</span>
             </div>
           </a>
-          <a class="btn pri" href="./product.html?id=tr90-flexible-frames">View Details &amp; Order →</a>
+          <a class="btn pri" href="./product.html?id=tr90-flexible-frames">View &amp; Order →</a>
         </article>
 
       </div>
@@ -230,17 +230,22 @@
   <div id="cartItems" class="cart-items"></div>
   <div id="cartSummary" class="cart-summary"></div>
   <form id="checkoutForm" class="checkout-form">
-    <p class="eyebrow">Customer Details</p>
+    <p class="eyebrow">Confirm Order Details</p>
     <label for="custName">Full Name *</label>
     <input id="custName" type="text" required placeholder="Enter your full name">
-    <label for="custPhone">Phone / WhatsApp Number *</label>
-    <input id="custPhone" type="tel" required placeholder="e.g. 98320XXXXX">
-    <label for="custAddress">Delivery Address / Pickup Preference *</label>
-    <input id="custAddress" type="text" required placeholder="Full address with PIN code (or Store Pickup)">
-    <label for="custNote">Order Note (Prescription power, lens tint, landmark)</label>
-    <textarea id="custNote" rows="2" placeholder="Optional: e.g. Right -1.25, Left -1.50 or attach Rx photo in WhatsApp"></textarea>
-    <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order on WhatsApp ↗</button>
-    <p class="small">Placing the order opens WhatsApp with your itemized bill and clears your cart.</p>
+    <label for="custPhone">Mobile / WhatsApp Number *</label>
+    <input id="custPhone" type="tel" required placeholder="e.g. 9064741156">
+    <label for="custDelivery">Delivery / Pickup Method *</label>
+    <select id="custDelivery">
+      <option value="Store pickup (Dangipara More, Siliguri, West Bengal – 734005)">Store pickup (Dangipara More, Siliguri, West Bengal – 734005)</option>
+      <option value="Home Delivery (3–7 days across India)">Home Delivery (3–7 days across India)</option>
+    </select>
+    <label for="custAddress">Delivery Address (if home delivery)</label>
+    <input id="custAddress" type="text" placeholder="Full address with PIN code">
+    <label for="custNote">Note</label>
+    <textarea id="custNote" rows="2" placeholder="e.g. deliver asap or prescription power"></textarea>
+    <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order by WhatsApp ↗</button>
+    <p class="small">Opens WhatsApp with your ready-to-send order message and clears your cart.</p>
   </form>
 </aside>
 
