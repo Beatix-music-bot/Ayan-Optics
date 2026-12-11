@@ -1,5 +1,8 @@
 const PHONE = "919064741156";
 const CART_KEY = "ayan_optics_cart_v1";
+const FAV_KEY = "ayan_optics_favs_v1";
+const ORDER_COUNT_KEY = "ayan_optics_order_count_v1";
+const DELIVERY_PREF_KEY = "ayan_optics_delivery_pref_v1";
 const $ = id => document.getElementById(id);
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const formatINR = n => "₹" + Number(n || 0).toLocaleString("en-IN");
@@ -13,8 +16,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20201505.png",
     price: 849,
     mrp: 1199,
-    inStock: true,
-    offer: "Flat ₹200 OFF on orders above ₹1,499 with code AYAN200",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Lightweight metal and acetate frame engineered for balanced all-day comfort from morning commute to late evening.",
     material: "Metal & Acetate",
     rim: "Full-Rim",
@@ -34,8 +36,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20201808.png",
     price: 499,
     mrp: 799,
-    inStock: true,
-    offer: "Free hard case & microfiber lens cloth included",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Crisp close-up clarity for books, newspapers, and mobile screens. Available in ready powers or custom progressive power.",
     material: "Lightweight Acetate",
     rim: "Full-Rim",
@@ -54,8 +55,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20201843.png",
     price: 899,
     mrp: 1399,
-    inStock: true,
-    offer: "Flat ₹500 OFF MRP · UV400 & Glare-Block Coated",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Bold geometric frame with UV400 sun protection to cut harsh highway and afternoon glare.",
     material: "Hand-Polished Acetate",
     rim: "Full-Rim",
@@ -74,8 +74,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20201919.png",
     price: 599,
     mrp: 899,
-    inStock: true,
-    offer: "Includes free elastic sport strap for school & play",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Soft-touch, bend-resistant frame sized specifically for growing faces with non-slip temples.",
     material: "TR90 & Soft Silicone",
     rim: "Full-Rim",
@@ -94,8 +93,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20202031.png",
     price: 849,
     mrp: 1299,
-    inStock: true,
-    offer: "Anti-fatigue coating for long screen hours",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Designed for students, gamers, and office professionals spending long hours on phones and laptops.",
     material: "TR90 / Matte Acetate",
     rim: "Full-Rim",
@@ -114,8 +112,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20202149.png",
     price: 1199,
     mrp: 1799,
-    inStock: true,
-    offer: "Titanium Bridge · Ultra-light 11g build",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "Minimalist three-piece rimless mount crafted from corrosion-resistant titanium alloy.",
     material: "Titanium & Alloy",
     rim: "Rimless",
@@ -134,8 +131,7 @@ const PRODUCTS = [
     img: "./Screenshot%202026-12-09%20202220.png",
     price: 749,
     mrp: 1149,
-    inStock: true,
-    offer: "Bend-tested memory polymer · Free lens cleaner spray",
+    offer: "On your first 3 orders you'll get a flat discount of ₹499 on orders above ₹5,999, with coupon code FIRSTORDER",
     desc: "TR90 memory polymer springs back into shape without pinching behind the ears.",
     material: "TR90 Memory Polymer",
     rim: "Full-Rim",
@@ -160,7 +156,7 @@ if (hero && lb) {
   };
 }
 
-/* Index carousel buttons */
+/* Index carousel buttons & slide-in animation from right */
 const rail = $("rail");
 const go = d => {
   if (!rail || !rail.firstElementChild) return;
@@ -171,6 +167,141 @@ const go = d => {
 };
 if ($("prev")) $("prev").onclick = () => go(-1);
 if ($("next")) $("next").onclick = () => go(1);
+
+const slideTargets = document.querySelectorAll(".fc-wrap, .frame-card");
+if (slideTargets.length) {
+  if (reduce() || !("IntersectionObserver" in window)) {
+    slideTargets.forEach(el => el.classList.add("is-in"));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    slideTargets.forEach((el, idx) => {
+      el.style.transitionDelay = Math.min(idx * 55, 240) + "ms";
+      io.observe(el);
+    });
+  }
+}
+
+/* Favorites / Heart helpers */
+function loadFavs() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+function saveFavs(ids) {
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify(ids));
+  } catch (e) {}
+  renderFavs();
+}
+function toggleFav(id) {
+  const favs = loadFavs();
+  const idx = favs.indexOf(id);
+  if (idx >= 0) {
+    favs.splice(idx, 1);
+  } else {
+    favs.push(id);
+  }
+  saveFavs(favs);
+}
+
+function renderFavs() {
+  const favs = loadFavs();
+  document.querySelectorAll("[data-fav-count]").forEach(el => {
+    el.textContent = String(favs.length);
+  });
+  document.querySelectorAll("[data-fav-id]").forEach(btn => {
+    const active = favs.indexOf(btn.dataset.favId) >= 0;
+    btn.classList.toggle("active", active);
+    btn.textContent = active ? "♥" : "♡";
+  });
+
+  const box = $("favItems");
+  if (!box) return;
+  if (!favs.length) {
+    box.innerHTML = '<p class="sub">No saved frames yet. Tap ♡ on any frame to save it here.</p>';
+    return;
+  }
+  box.innerHTML = favs.map(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return "";
+    return (
+      '<div class="cart-item">' +
+        '<div class="cart-item-top"><span>' + p.name + '</span><span>' + formatINR(p.price) + '</span></div>' +
+        '<div class="cart-item-meta">' + p.categoryLabel + '</div>' +
+        '<div class="cart-item-actions">' +
+          '<a class="btn pri" style="min-height:34px;padding:0 14px;font-size:.82rem" href="./product.html?id=' + encodeURIComponent(p.id) + '">View →</a>' +
+          '<button type="button" class="rm-btn" data-rm-fav="' + p.id + '">Remove</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  box.querySelectorAll("[data-rm-fav]").forEach(btn => {
+    btn.onclick = () => toggleFav(btn.dataset.rmFav);
+  });
+}
+
+function openFavDrawer() {
+  closeCartDrawer();
+  renderFavs();
+  if ($("favBackdrop")) {
+    $("favBackdrop").hidden = false;
+    $("favBackdrop").style.display = "block";
+  }
+  if ($("favDrawer")) {
+    $("favDrawer").hidden = false;
+    $("favDrawer").style.display = "flex";
+  }
+}
+function closeFavDrawer() {
+  if ($("favBackdrop")) {
+    $("favBackdrop").hidden = true;
+    $("favBackdrop").style.display = "none";
+  }
+  if ($("favDrawer")) {
+    $("favDrawer").hidden = true;
+    $("favDrawer").style.display = "none";
+  }
+}
+closeFavDrawer();
+
+/* Delivery preference persistence */
+function loadDeliveryPref() {
+  try {
+    return localStorage.getItem(DELIVERY_PREF_KEY) || "Store pickup (Dangipara More, Siliguri, West Bengal – 734005)";
+  } catch (e) {
+    return "Store pickup (Dangipara More, Siliguri, West Bengal – 734005)";
+  }
+}
+function saveDeliveryPref(val) {
+  try {
+    localStorage.setItem(DELIVERY_PREF_KEY, val);
+  } catch (e) {}
+}
+
+function getCompletedOrderCount() {
+  try {
+    return Number(localStorage.getItem(ORDER_COUNT_KEY) || "0") || 0;
+  } catch (e) {
+    return 0;
+  }
+}
+function incrementOrderCount() {
+  try {
+    localStorage.setItem(ORDER_COUNT_KEY, String(getCompletedOrderCount() + 1));
+  } catch (e) {}
+}
 
 /* Cart helpers */
 function loadCart() {
@@ -197,7 +328,7 @@ function clearCart() {
 
 function addItemToCart(item) {
   const cart = loadCart();
-  const key = item.id + "|" + item.shade + "|" + item.lensLabel + "|" + item.deliveryLabel;
+  const key = item.id + "|" + item.shade + "|" + item.lensLabel;
   const existing = cart.find(x => x.key === key);
   if (existing) {
     existing.qty += item.qty;
@@ -207,18 +338,16 @@ function addItemToCart(item) {
   saveCart(cart);
 }
 
-function calcCartTotals(cart) {
+function calcCartTotals(cart, couponRaw) {
   let subtotal = 0;
-  let deliveryTotal = 0;
   cart.forEach(item => {
     subtotal += (item.framePrice + item.lensPrice) * item.qty;
-    deliveryTotal += item.deliveryFee;
   });
-  if (subtotal >= 999) {
-    deliveryTotal = cart.reduce((acc, item) => acc + (item.deliveryFee === 60 ? 0 : item.deliveryFee), 0);
-  }
-  const grandTotal = Math.max(0, subtotal + deliveryTotal);
-  return { subtotal, deliveryTotal, grandTotal };
+  const code = (couponRaw || "").trim().toUpperCase();
+  const eligibleFirstThree = getCompletedOrderCount() < 3;
+  const discount = (code === "FIRSTORDER" && eligibleFirstThree && subtotal > 5999) ? 499 : 0;
+  const grandTotal = Math.max(0, subtotal - discount);
+  return { subtotal, discount, grandTotal };
 }
 
 function generateOrderRef() {
@@ -272,14 +401,19 @@ function renderCart() {
     };
   });
 
-  const totals = calcCartTotals(cart);
+  const couponVal = $("custCoupon") ? $("custCoupon").value : "";
+  const totals = calcCartTotals(cart, couponVal);
   sumBox.innerHTML =
     '<div class="sum-row"><span>Frames total</span><span>' + formatINR(totals.subtotal) + '</span></div>' +
-    (totals.deliveryTotal > 0 ? '<div class="sum-row"><span>Delivery</span><span>' + formatINR(totals.deliveryTotal) + '</span></div>' : '') +
+    (totals.discount > 0 ? '<div class="sum-row" style="color:var(--ok)"><span>Coupon (FIRSTORDER)</span><span>− ' + formatINR(totals.discount) + '</span></div>' : '') +
     '<div class="sum-row total"><span>Total</span><span>' + formatINR(totals.grandTotal) + '</span></div>';
 }
 
 function openCartDrawer() {
+  closeFavDrawer();
+  if ($("custDelivery")) {
+    $("custDelivery").value = loadDeliveryPref();
+  }
   renderCart();
   const backdrop = $("cartBackdrop");
   const drawer = $("cartDrawer");
@@ -308,10 +442,44 @@ function closeCartDrawer() {
 
 closeCartDrawer();
 
+if ($("custCoupon")) {
+  $("custCoupon").oninput = () => {
+    if (loadCart().length) renderCart();
+  };
+}
+
+if ($("custDelivery")) {
+  $("custDelivery").value = loadDeliveryPref();
+  $("custDelivery").onchange = () => {
+    saveDeliveryPref($("custDelivery").value);
+    if ($("custAddress")) {
+      const isHome = $("custDelivery").value.indexOf("Home Delivery") === 0;
+      $("custAddress").placeholder = isHome ? "Enter full address with PIN code *" : "Optional if doing store pickup";
+    }
+  };
+  if ($("custAddress")) {
+    const isHome = $("custDelivery").value.indexOf("Home Delivery") === 0;
+    $("custAddress").placeholder = isHome ? "Enter full address with PIN code *" : "Optional if doing store pickup";
+  }
+}
+
 document.addEventListener("click", e => {
   const target = e.target;
   if (!target) return;
-  if (target.closest("[data-open-cart]")) {
+  const favBtn = target.closest("[data-fav-id]");
+  if (favBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleFav(favBtn.dataset.favId);
+    return;
+  }
+  if (target.closest("[data-open-favs]")) {
+    e.preventDefault();
+    openFavDrawer();
+  } else if (target.closest("#closeFavs") || target.id === "favBackdrop") {
+    e.preventDefault();
+    closeFavDrawer();
+  } else if (target.closest("[data-open-cart]")) {
     e.preventDefault();
     openCartDrawer();
   } else if (target.closest("#closeCart") || target.id === "cartBackdrop") {
@@ -319,15 +487,6 @@ document.addEventListener("click", e => {
     closeCartDrawer();
   }
 });
-
-if ($("custDelivery") && $("custAddress")) {
-  const syncAddrState = () => {
-    const isHome = $("custDelivery").value.indexOf("Home Delivery") === 0;
-    $("custAddress").placeholder = isHome ? "Enter full address with PIN code *" : "Optional if doing store pickup";
-  };
-  $("custDelivery").onchange = syncAddrState;
-  syncAddrState();
-}
 
 /* Place order by WhatsApp & empty cart */
 if ($("checkoutForm")) {
@@ -338,13 +497,15 @@ if ($("checkoutForm")) {
 
     const name = $("custName").value.trim();
     const phone = $("custPhone").value.trim();
-    const method = $("custDelivery") ? $("custDelivery").value : "Store pickup (Dangipara More, Siliguri, West Bengal – 734005)";
+    const method = $("custDelivery") ? $("custDelivery").value : loadDeliveryPref();
+    saveDeliveryPref(method);
     const addr = $("custAddress") ? $("custAddress").value.trim() : "";
+    const coupon = $("custCoupon") ? $("custCoupon").value.trim().toUpperCase() : "";
     const note = $("custNote") ? $("custNote").value.trim() : "";
     if (!name || !phone) return;
 
     const orderRef = generateOrderRef();
-    const totals = calcCartTotals(cart);
+    const totals = calcCartTotals(cart, coupon);
 
     const itemBlocks = cart.map((item, i) => {
       const lineTotal = (item.framePrice + item.lensPrice) * item.qty;
@@ -365,17 +526,21 @@ if ($("checkoutForm")) {
       itemBlocks,
       "",
       "Frames total: " + formatINR(totals.subtotal),
-      totals.deliveryTotal > 0 ? "Delivery: " + formatINR(totals.deliveryTotal) : "",
+      totals.discount > 0 ? "Discount (" + coupon + "): -" + formatINR(totals.discount) : "",
+      totals.discount > 0 ? "Final total: " + formatINR(totals.grandTotal) : "",
       "",
       pickupOrAddr,
       "Name: " + name,
       "Mobile: " + phone,
+      coupon ? "Coupon: " + coupon : "",
       "Note: " + (note || "None")
     ].filter(line => line !== undefined).join("\n");
 
     const waUrl = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines);
+    incrementOrderCount();
     clearCart();
     $("checkoutForm").reset();
+    if ($("custDelivery")) $("custDelivery").value = loadDeliveryPref();
     closeCartDrawer();
     window.location.href = waUrl;
   };
@@ -413,11 +578,11 @@ if ($("pdpRoot")) {
   $("pdpTitle").textContent = product.name;
   $("pdpDesc").textContent = product.desc;
   $("pdpMrp").textContent = formatINR(product.mrp);
-  $("pdpSave").textContent = "Save " + formatINR(product.mrp - product.price);
-  $("pdpOfferText").textContent = "Offer: " + product.offer;
-  $("pdpOfferBadge").textContent = "Save " + formatINR(product.mrp - product.price);
-  $("pdpStock").textContent = product.inStock ? "In Stock" : "Out of Stock";
-  $("pdpStock").className = "badge " + (product.inStock ? "stock" : "out");
+  $("pdpOfferText").textContent = product.offer;
+  if ($("pdpHeartBtn")) {
+    $("pdpHeartBtn").dataset.favId = product.id;
+    $("pdpHeartBtn").setAttribute("aria-label", "Save " + product.name);
+  }
 
   const imgEl = $("pdpImg");
   imgEl.src = product.img;
@@ -504,44 +669,71 @@ if ($("pdpRoot")) {
   }
   renderSwatches();
 
-  function getSelectedConfig() {
-    const lensInput = document.querySelector('input[name="lensPkg"]:checked');
-    const delivInput = document.querySelector('input[name="deliveryOpt"]:checked');
-    const qty = Math.max(1, Math.min(500, Number($("pdpQty").value) || 1));
-    $("pdpQty").value = String(qty);
-
-    const lensPrice = lensInput ? Number(lensInput.value) : 0;
-    const lensLabel = lensInput ? lensInput.dataset.label : "Frame Only";
-    const rawDeliv = delivInput ? Number(delivInput.value) : 0;
-    const deliveryLabel = delivInput ? delivInput.dataset.label : "Store Pickup (Dangipara More, Siliguri, West Bengal – 734005)";
-
-    const subtotal = (product.price + lensPrice) * qty;
-    const deliveryFee = (rawDeliv === 60 && subtotal >= 999) ? 0 : rawDeliv;
-    const total = Math.max(0, subtotal + deliveryFee);
-
-    if ($("stdShipFee")) $("stdShipFee").textContent = subtotal >= 999 ? "FREE" : "+ ₹60";
-    $("pdpTotalPrice").textContent = formatINR(total);
-    if ($("mobileTotalPrice")) $("mobileTotalPrice").textContent = formatINR(total);
-    return { qty, lensPrice, lensLabel, deliveryFee, deliveryLabel, subtotal, total };
+  const qtyInput = $("pdpQty");
+  function getQtyForCalc() {
+    const raw = qtyInput.value.trim();
+    if (raw === "") return 0;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(500, Math.floor(n)));
   }
 
-  document.querySelectorAll('input[name="lensPkg"], input[name="deliveryOpt"]').forEach(el => {
+  function getSelectedConfig() {
+    const lensInput = document.querySelector('input[name="lensPkg"]:checked');
+    const qty = getQtyForCalc();
+    const lensPrice = lensInput ? Number(lensInput.value) : 0;
+    const lensLabel = lensInput ? lensInput.dataset.label : "Frame Only";
+    const unitPrice = product.price + lensPrice;
+    const total = unitPrice * qty;
+
+    $("pdpUnitPrice").textContent = formatINR(unitPrice);
+    if ($("mobileTotalPrice")) $("mobileTotalPrice").textContent = formatINR(total);
+    return { qty, lensPrice, lensLabel, unitPrice, total };
+  }
+
+  document.querySelectorAll('input[name="lensPkg"]').forEach(el => {
     el.onchange = getSelectedConfig;
   });
-  $("pdpQty").oninput = getSelectedConfig;
+
+  qtyInput.oninput = () => {
+    if (qtyInput.value === "") {
+      getSelectedConfig();
+      return;
+    }
+    let n = Number(qtyInput.value);
+    if (!Number.isFinite(n) || n < 0) n = 0;
+    if (n > 500) {
+      n = 500;
+      qtyInput.value = "500";
+    }
+    getSelectedConfig();
+  };
+
+  qtyInput.onblur = () => {
+    if (qtyInput.value.trim() === "") {
+      qtyInput.value = "0";
+      getSelectedConfig();
+    }
+  };
+
   $("qtyMinus").onclick = () => {
-    $("pdpQty").value = String(Math.max(1, Number($("pdpQty").value) - 1));
+    const cur = getQtyForCalc();
+    qtyInput.value = String(Math.max(0, cur - 1));
     getSelectedConfig();
   };
   $("qtyPlus").onclick = () => {
-    $("pdpQty").value = String(Math.min(500, Number($("pdpQty").value) + 1));
+    const cur = getQtyForCalc();
+    qtyInput.value = String(Math.min(500, cur + 1));
     getSelectedConfig();
   };
   getSelectedConfig();
 
   function handleAdd(openAfter) {
-    if (!product.inStock) return;
     const cfg = getSelectedConfig();
+    if (cfg.qty <= 0) {
+      if ($("pdpToast")) $("pdpToast").textContent = "Quantity is 0. Increase quantity before adding to order.";
+      return;
+    }
     addItemToCart({
       id: product.id,
       name: product.name,
@@ -549,8 +741,6 @@ if ($("pdpRoot")) {
       shade: selectedShade.name,
       lensPrice: cfg.lensPrice,
       lensLabel: cfg.lensLabel,
-      deliveryFee: cfg.deliveryFee,
-      deliveryLabel: cfg.deliveryLabel,
       qty: cfg.qty
     });
     if ($("pdpToast")) {
@@ -568,6 +758,7 @@ if ($("pdpRoot")) {
     const others = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
     relGrid.innerHTML = others.map(p =>
       '<article class="frame-card">' +
+        '<button class="card-heart" type="button" data-fav-id="' + p.id + '" aria-label="Save ' + p.name + '">♡</button>' +
         '<a class="card-link" href="./product.html?id=' + encodeURIComponent(p.id) + '">' +
           '<img class="frame-thumb" src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
           '<span class="eyebrow" style="margin:0">' + p.categoryLabel + '</span>' +
@@ -681,3 +872,4 @@ document.querySelectorAll("[data-copy]").forEach(b => {
 });
 
 renderCart();
+renderFavs();
