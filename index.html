@@ -21,10 +21,12 @@
       <a href="#help">Plan a Visit</a>
       <a href="#visit">Find Us</a>
       <button class="cart-pill" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+      <button class="heart-pill" type="button" data-open-favs aria-label="Saved frames">♡ (<span data-fav-count>0</span>)</button>
     </nav>
     <div class="top-right">
       <span class="st" data-status data-state="">Checking hours…</span>
       <button class="cart-pill mobile-cart" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+      <button class="heart-pill mobile-heart" type="button" data-open-favs aria-label="Saved frames">♡ (<span data-fav-count>0</span>)</button>
     </div>
   </header>
 
@@ -62,48 +64,69 @@
       <h2>Find the pair that <em>feels like yours</em></h2>
       <p class="sub">Tap any frame style to open the frames catalog, inspect shades and 360° views, and order on WhatsApp.</p>
       <div class="rail" id="rail" role="region" aria-label="Frame styles" tabindex="0">
-        <a class="fc fc-link" href="./frames.html?cat=everyday-metal-acetate">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20201505.png" alt="Everyday metal & acetate frame at Ayan Optics" loading="lazy">
-          <h3>Everyday metal &amp; acetate</h3>
-          <p>Light frames you can wear from morning to night.</p>
-          <span class="price-tag mono">From ₹799 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=reading-glasses">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20201808.png" alt="Reading glasses frame at Ayan Optics" loading="lazy">
-          <h3>Reading glasses</h3>
-          <p>Ready-made and custom-power readers for close work.</p>
-          <span class="price-tag mono">From ₹499 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=sunglasses">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20201843.png" alt="Sunglasses frame at Ayan Optics" loading="lazy">
-          <h3>Sunglasses</h3>
-          <p>UV-protective, polarised and prescription sun lenses.</p>
-          <span class="price-tag mono">From ₹899 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=kids-frames">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20201919.png" alt="Kids frames at Ayan Optics" loading="lazy">
-          <h3>Kids frames</h3>
-          <p>Flexible, impact-resistant frames sized for small faces.</p>
-          <span class="price-tag mono">From ₹599 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=blue-cut-screen-frames">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20202031.png" alt="Blue cut screen frames at Ayan Optics" loading="lazy">
-          <h3>Blue cut screen frames</h3>
-          <p>Comfortable for long hours on a phone or computer.</p>
-          <span class="price-tag mono">From ₹849 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=rimless-semi-rimless">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20202149.png" alt="Rimless & Semi-Rimless frame at Ayan Optics" loading="lazy">
-          <h3>Rimless &amp; Semi-Rimless</h3>
-          <p>Ultra-light drill and half-rim styles with minimal visual weight.</p>
-          <span class="price-tag mono">From ₹1,199 · View collection →</span>
-        </a>
-        <a class="fc fc-link" href="./frames.html?cat=tr90-flexible-frames">
-          <img class="frame-thumb" src="./Screenshot%202026-12-09%20202220.png" alt="TR90 Flexible Frames at Ayan Optics" loading="lazy">
-          <h3>TR90 Flexible Frames</h3>
-          <p>Featherweight, bend-resistant frames built for rough daily wear.</p>
-          <span class="price-tag mono">From ₹749 · View collection →</span>
-        </a>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="everyday-metal-acetate" aria-label="Save Everyday metal & acetate">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=everyday-metal-acetate">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20201505.png" alt="Everyday metal & acetate frame at Ayan Optics" loading="lazy">
+            <h3>Everyday metal &amp; acetate</h3>
+            <p>Light frames you can wear from morning to night.</p>
+            <span class="price-tag mono">From ₹849 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="reading-glasses" aria-label="Save Reading glasses">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=reading-glasses">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20201808.png" alt="Reading glasses frame at Ayan Optics" loading="lazy">
+            <h3>Reading glasses</h3>
+            <p>Ready-made and custom-power readers for close work.</p>
+            <span class="price-tag mono">From ₹499 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="sunglasses" aria-label="Save Sunglasses">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=sunglasses">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20201843.png" alt="Sunglasses frame at Ayan Optics" loading="lazy">
+            <h3>Sunglasses</h3>
+            <p>UV-protective, polarised and prescription sun lenses.</p>
+            <span class="price-tag mono">From ₹899 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="kids-frames" aria-label="Save Kids frames">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=kids-frames">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20201919.png" alt="Kids frames at Ayan Optics" loading="lazy">
+            <h3>Kids frames</h3>
+            <p>Flexible, impact-resistant frames sized for small faces.</p>
+            <span class="price-tag mono">From ₹599 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="blue-cut-screen-frames" aria-label="Save Blue cut screen frames">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=blue-cut-screen-frames">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20202031.png" alt="Blue cut screen frames at Ayan Optics" loading="lazy">
+            <h3>Blue cut screen frames</h3>
+            <p>Comfortable for long hours on a phone or computer.</p>
+            <span class="price-tag mono">From ₹849 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="rimless-semi-rimless" aria-label="Save Rimless & Semi-Rimless">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=rimless-semi-rimless">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20202149.png" alt="Rimless & Semi-Rimless frame at Ayan Optics" loading="lazy">
+            <h3>Rimless &amp; Semi-Rimless</h3>
+            <p>Ultra-light drill and half-rim styles with minimal visual weight.</p>
+            <span class="price-tag mono">From ₹1,199 · View collection →</span>
+          </a>
+        </div>
+        <div class="fc-wrap">
+          <button class="card-heart" type="button" data-fav-id="tr90-flexible-frames" aria-label="Save TR90 Flexible Frames">♡</button>
+          <a class="fc fc-link" href="./frames.html?cat=tr90-flexible-frames">
+            <img class="frame-thumb" src="./Screenshot%202026-12-09%20202220.png" alt="TR90 Flexible Frames at Ayan Optics" loading="lazy">
+            <h3>TR90 Flexible Frames</h3>
+            <p>Featherweight, bend-resistant frames built for rough daily wear.</p>
+            <span class="price-tag mono">From ₹749 · View collection →</span>
+          </a>
+        </div>
       </div>
       <div class="rbtn"><button type="button" id="prev" aria-label="Previous frame style">←</button><button type="button" id="next" aria-label="Next frame style">→</button></div>
       <div class="cta"><a class="btn pri" href="./frames.html">Open Full Frames Page →</a></div>
@@ -141,7 +164,7 @@
               <label><input type="radio" name="when" value="Evening"><span>Evening</span></label>
             </div>
           </fieldset>
-          <label class="nm eyebrow" for="bn">Your name (optional)</label>
+          <label class="nm eyebrow" for="bn">Your name</label>
           <input id="bn" type="text" autocomplete="name">
           <p class="prev" id="pv">Your message will appear here once you choose a requirement and a time.</p>
           <button class="btn pri" id="send" type="button" disabled>Send on WhatsApp</button>
@@ -187,9 +210,18 @@
 
 <nav class="bar" aria-label="Quick actions">
   <a href="./frames.html">Frames</a>
-  <a href="https://wa.me/919064741156" target="_blank" rel="noopener">WhatsApp</a>
   <button type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+  <button type="button" data-open-favs aria-label="Saved frames">♡ (<span data-fav-count>0</span>)</button>
 </nav>
+
+<div class="drawer-backdrop" id="favBackdrop" hidden></div>
+<aside class="cart-drawer" id="favDrawer" aria-label="Saved Items" hidden>
+  <div class="drawer-head">
+    <h2>Saved Frames</h2>
+    <button type="button" class="close-btn" id="closeFavs" aria-label="Close">✕</button>
+  </div>
+  <div id="favItems" class="cart-items"></div>
+</aside>
 
 <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
@@ -212,6 +244,8 @@
     </select>
     <label for="custAddress">Delivery Address (if home delivery)</label>
     <input id="custAddress" type="text" placeholder="Full address with PIN code">
+    <label for="custCoupon">Coupon Code</label>
+    <input id="custCoupon" type="text" placeholder="Enter coupon code (e.g. FIRSTORDER)">
     <label for="custNote">Note</label>
     <textarea id="custNote" rows="2" placeholder="e.g. deliver asap or prescription power"></textarea>
     <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order by WhatsApp ↗</button>
