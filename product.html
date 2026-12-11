@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d10">
 <title>Frame Details &amp; Order – Ayan Optics, Siliguri</title>
-<meta name="description" content="View frame shades, 360° preview, offers, 3-7 days delivery options, and place orders on WhatsApp from Ayan Optics.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
+<meta name="description" content="View frame shades, 360° preview, offers, wholesale bulk pricing, and place orders on WhatsApp from Ayan Optics.">
+<link rel="stylesheet" href="[https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600&amp;display=swap](https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Public+Sans:wght@400;500;600&amp;display=swap)">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -20,10 +20,12 @@
       <a href="./index.html#services">Services</a>
       <a href="./index.html#visit">Find Us</a>
       <button class="cart-pill" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+      <button class="heart-pill" type="button" data-open-favs aria-label="Saved frames">♡ (<span data-fav-count>0</span>)</button>
     </nav>
     <div class="top-right">
       <span class="st" data-status data-state="">Checking hours…</span>
       <button class="cart-pill mobile-cart" type="button" data-open-cart>Cart (<span data-cart-count>0</span>)</button>
+      <button class="heart-pill mobile-heart" type="button" data-open-favs aria-label="Saved frames">♡ (<span data-fav-count>0</span>)</button>
     </div>
   </header>
 
@@ -31,12 +33,9 @@
     <div class="breadcrumb"><a href="./frames.html">← Back to Frames</a></div>
 
     <section class="pdp-grid" id="pdpRoot">
-      <div class="pdp-media">
+      <div class="pdp-left">
         <div class="stage-card">
-          <div class="stage-badges">
-            <span class="badge stock" id="pdpStock">In Stock</span>
-            <span class="badge offer" id="pdpOfferBadge">Offer</span>
-          </div>
+          <button class="card-heart" type="button" id="pdpHeartBtn" aria-label="Save frame">♡</button>
           <div class="viewer-360" id="viewer360" title="Drag left or right to rotate 360°">
             <img id="pdpImg" src="./Screenshot%202026-12-09%20201505.png" alt="Selected optical frame">
           </div>
@@ -51,9 +50,26 @@
         </div>
 
         <div class="trust-grid">
-          <div class="trust-box"><b>3–7 Days Delivery</b><span>Tracked delivery across India or store pickup in Siliguri.</span></div>
+          <div class="trust-box">
+            <b>3–7 Days Delivery</b>
+            <span>Tracked delivery across India or store pickup in Siliguri.</span>
+            <span class="delivery-avail">Available for delivery</span>
+          </div>
           <div class="trust-box"><b>6-Month Warranty</b><span>Hinge &amp; finish protection plus free screw and nose-pad service.</span></div>
           <div class="trust-box"><b>Case &amp; Cloth Included</b><span>Ships with protective hard case and microfiber cleaning cloth.</span></div>
+        </div>
+
+        <div class="wholesale-box" id="wholesaleBox">
+          <div class="option-head">
+            <span class="eyebrow">Wholesale Bulk Pricing</span>
+            <span class="mono" id="wholesaleSlabTag">Retail Rate</span>
+          </div>
+          <div class="slab-grid">
+            <div class="slab-item" data-slab="20"><b>20–49 pcs</b><span>10% off frame</span></div>
+            <div class="slab-item" data-slab="50"><b>50–99 pcs</b><span>18% off frame</span></div>
+            <div class="slab-item" data-slab="100"><b>100+ pcs</b><span>25% off frame</span></div>
+          </div>
+          <p class="small" id="wholesaleNote">Enter 20, 50, or 100+ frames in Quantity to apply wholesale slab rates automatically.</p>
         </div>
       </div>
 
@@ -64,9 +80,8 @@
 
         <div class="price-box">
           <div class="price-line">
-            <span class="big-price" id="pdpTotalPrice">₹799</span>
+            <span class="big-price" id="pdpUnitPrice">₹849</span>
             <span class="strike-mrp" id="pdpMrp">₹1,199</span>
-            <span class="save-pill" id="pdpSave">Save ₹400</span>
           </div>
           <p class="offer-note" id="pdpOfferText"></p>
         </div>
@@ -108,33 +123,23 @@
         </div>
 
         <div class="option-block">
-          <div class="option-head"><span class="eyebrow">Delivery Option (3–7 Days)</span></div>
-          <div class="radio-stack">
-            <label class="opt-card">
-              <input type="radio" name="deliveryOpt" value="0" data-label="Store Pickup (Dangipara More, Siliguri, West Bengal – 734005)" checked>
-              <span><b>Store Pickup</b><small>Dangipara More, Siliguri, West Bengal – 734005</small></span>
-              <span class="mono">FREE</span>
-            </label>
-            <label class="opt-card">
-              <input type="radio" name="deliveryOpt" value="60" data-label="Standard Delivery (3–7 days across India)">
-              <span><b>Standard Delivery (3–7 Days)</b><small>Pan-India shipping · Free ₹999+</small></span>
-              <span class="mono" id="stdShipFee">+ ₹60</span>
-            </label>
+          <div class="option-head"><span class="eyebrow">Quantity</span></div>
+          <div class="qty-row">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
+            <input type="number" id="pdpQty" min="0" max="1000" value="1" aria-label="Quantity">
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
           </div>
         </div>
 
         <div class="option-block">
-          <div class="option-head"><span class="eyebrow">Quantity</span></div>
-          <div class="qty-row">
-            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Decrease quantity">−</button>
-            <input type="number" id="pdpQty" min="1" max="500" value="1" aria-label="Quantity">
-            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Increase quantity">+</button>
-          </div>
+          <div class="option-head"><span class="eyebrow">Coupon Code</span></div>
+          <input id="pdpCoupon" type="text" placeholder="Enter coupon code (e.g. FIRSTORDER)">
         </div>
 
         <div class="buy-actions">
           <button type="button" class="btn" id="addToCartBtn">Add to Cart</button>
           <button type="button" class="btn pri" id="buyNowBtn">Buy Now &amp; Confirm Order →</button>
+          <button type="button" class="btn share-btn" id="pdpShareBtn">Share Frame</button>
         </div>
         <p class="small" id="pdpToast" role="status"></p>
       </div>
@@ -152,11 +157,20 @@
 
 <div class="mobile-buy-bar">
   <div>
-    <div class="small">Total Price</div>
-    <strong id="mobileTotalPrice">₹799</strong>
+    <div class="small">Order Total</div>
+    <strong id="mobileTotalPrice">₹849</strong>
   </div>
   <button type="button" class="btn pri" id="mobileBuyBtn">Buy Now →</button>
 </div>
+
+<div class="drawer-backdrop" id="favBackdrop" hidden></div>
+<aside class="cart-drawer" id="favDrawer" aria-label="Saved Items" hidden>
+  <div class="drawer-head">
+    <h2>Saved Frames</h2>
+    <button type="button" class="close-btn" id="closeFavs" aria-label="Close">✕</button>
+  </div>
+  <div id="favItems" class="cart-items"></div>
+</aside>
 
 <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
@@ -167,7 +181,7 @@
   <div id="cartItems" class="cart-items"></div>
   <div id="cartSummary" class="cart-summary"></div>
   <form id="checkoutForm" class="checkout-form">
-    <p class="eyebrow">Customer Details</p>
+    <p class="eyebrow">Confirm Order Details</p>
     <label for="custName">Full Name *</label>
     <input id="custName" type="text" required placeholder="e.g. Abhishek gupta">
     <label for="custPhone">Mobile Number *</label>
@@ -179,6 +193,8 @@
     </select>
     <label for="custAddress">Delivery Address (if home delivery)</label>
     <input id="custAddress" type="text" placeholder="Full address with PIN code">
+    <label for="custCoupon">Coupon Code</label>
+    <input id="custCoupon" type="text" placeholder="Enter coupon code (e.g. FIRSTORDER)">
     <label for="custNote">Note</label>
     <textarea id="custNote" rows="2" placeholder="e.g. deliver asap"></textarea>
     <button type="submit" class="btn pri full-btn" id="placeOrderBtn">Place Order by WhatsApp ↗</button>
